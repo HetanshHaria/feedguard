@@ -16,7 +16,7 @@ jobs:
         include:
           - os: windows-latest
             args: --win nsis --x64 -c.win.target=nsis -c.win.signAndEditExecutable=true
-            glob: "desktop/release/*.exe"
+            glob: "desktop/release/FeedGuard-Setup-*.exe"
           - os: macos-latest
             args: --mac dmg --universal -c.mac.target=dmg
             glob: "desktop/release/*.dmg"
@@ -30,18 +30,18 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm, cache-dependency-path: desktop/package-lock.json }
       - run: npm ci
-      - name: Use electron-builder's own installer (the hand-made NSIS script is for local Linux builds)
-        run: rm -f build/installer.nsi build/icon.ico
+      - name: Newest shared files from the website folder
+        run: node sync-ui.mjs
       - name: Build
         run: npx electron-builder ${{ matrix.args }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - name: Version
-        run: echo "V=$(node -p "require('./package.json').version")" >> $GITHUB_ENV
+        run: echo "V=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
       - name: Checksums
         run: |
           cd release
-          for f in *.exe *.dmg; do [ -f "$f" ] || continue; (command -v sha256sum >/dev/null && sha256sum "$f" || shasum -a 256 "$f") > "$f.sha256"; done
+          for f in FeedGuard-*.exe FeedGuard-*.dmg; do [ -f "$f" ] || continue; (command -v sha256sum >/dev/null && sha256sum "$f" || shasum -a 256 "$f") > "$f.sha256"; done
           ls -la
       - uses: actions/upload-artifact@v4
         with: { name: "desktop-${{ matrix.os }}", path: "desktop/release/*.sha256" }

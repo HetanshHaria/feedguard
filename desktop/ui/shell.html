@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob: https://feedguard-khetlabs.netlify.app http://localhost:*; media-src https://feedguard-khetlabs.netlify.app http://localhost:*; connect-src 'self' file: https://feedguard-khetlabs.netlify.app; frame-src https://feedguard-khetlabs.netlify.app http://localhost:*">
+<title>FeedGuard</title>
+<script src="theme.js"></script>
+<script src="i18n.js"></script>
+<link rel="stylesheet" href="fg.css">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="logo.svg" alt=""> <span data-no-tr>FeedGuard</span></div>
+  <nav class="sections">
+    <button data-sec="dashboard" class="on"><i data-ic="home"></i><span>Dashboard</span></button>
+    <button data-sec="tools"><i data-ic="wrench"></i><span>Developer tools</span></button>
+    <button data-sec="help"><i data-ic="help"></i><span>Help</span></button>
+  </nav>
+  <span class="grow"></span>
+  <button id="probePill" class="tpill"><i data-ic="bluetooth"></i><span>No probe</span></button>
+  <button id="acctPill" class="tpill"><i data-ic="user"></i><span>Signed out</span></button>
+  <button data-lang-picker></button>
+  <button class="theme-btn" data-theme-toggle type="button"></button>
+</header>
+
+<section id="sec-dashboard" class="sec">
+  <div class="dashbar">
+    <button class="btn ghost" id="dBack"><i data-ic="arrow-left"></i><span>Back</span></button>
+    <button class="btn ghost" id="dHome"><i data-ic="home"></i><span>Home</span></button>
+    <button class="btn ghost" id="dReload"><i data-ic="refresh"></i><span>Reload</span></button>
+  </div>
+  <div id="dashHost" class="dashhost"></div>
+  <div id="dashOffline" class="empty hide">
+    <div class="big"><i data-ic="wifi-off"></i></div>
+    <h2>The dashboard needs the internet</h2>
+    <p>Your probes keep measuring on their own and send their readings later.</p>
+    <div class="row mid"><button class="btn" id="dRetry"><i data-ic="refresh"></i><span>Try again</span></button><button class="btn ghost" data-go="tools">Open Developer tools</button></div>
+  </div>
+</section>
+
+<section id="sec-tools" class="sec hide">
+  <nav class="tools" id="toolNav">
+    <h4>Probe</h4>
+    <a href="#/devices"><i data-ic="cpu"></i><span>Devices</span></a>
+    <a href="#/console"><i data-ic="terminal"></i><span>Bluetooth console</span></a>
+    <a href="#/live"><i data-ic="activity"></i><span>Live readings</span></a>
+    <a href="#/config"><i data-ic="sliders"></i><span>Settings editor</span></a>
+    <a href="#/wifi"><i data-ic="wifi"></i><span>Wi-Fi setup</span></a>
+    <a href="#/log"><i data-ic="list"></i><span>Log</span></a>
+    <a href="#/care"><i data-ic="package"></i><span>Calibrate and new sack</span></a>
+    <h4>Firmware and USB</h4>
+    <a href="#/firmware"><i data-ic="upload"></i><span>Firmware update</span></a>
+    <a href="#/usb"><i data-ic="plug"></i><span>USB flasher</span></a>
+    <a href="#/serial"><i data-ic="monitor"></i><span>Serial monitor</span></a>
+    <h4>Testing</h4>
+    <a href="#/simulator"><i data-ic="flask"></i><span>Probe simulator</span></a>
+    <a href="#/api"><i data-ic="globe"></i><span>API tester</span></a>
+    <a href="#/account"><i data-ic="user"></i><span>Cloud account</span></a>
+    <div class="foot" id="foot" data-no-tr></div>
+  </nav>
+  <main class="view" id="view"></main>
+</section>
+
+<section id="sec-help" class="sec hide"><main class="view help">
+  <h1>Getting started</h1>
+  <p class="lead">A FeedGuard probe stays in a sack of cattle feed. It warns you early when the feed may be going mouldy.</p>
+  <video id="video" controls preload="none"></video>
+  <p class="muted hide" id="videoOff">The video needs the internet.</p>
+
+  <h2>Set up a probe</h2>
+  <ol class="steps">
+    <li>Charge the probe. Switch it on. A blue light comes on.</li>
+    <li>Hold its button for 2 seconds to start pairing.</li>
+    <li>In the Dashboard, add the probe by Bluetooth, or type its 6-digit code.</li>
+    <li>Take the probe outdoors for 5 minutes, so it can measure fresh air.</li>
+    <li>Push the probe into the middle of the sack. Add the sack in the Dashboard.</li>
+    <li>The probe learns the sack for 24 hours. Its light blinks blue.</li>
+  </ol>
+
+  <h2>What the colours mean</h2>
+  <div class="states" id="states">
+    <div><b class="st st1" data-st="1"></b><p>This sack is fine.</p></div>
+    <div><b class="st st2" data-st="2"></b><p>Feed this sack first, within 2–3 days, or spread it in the sun to dry.</p></div>
+    <div><b class="st st3" data-st="3"></b><p>Do not feed this to animals. Keep it away from the other sacks.</p></div>
+    <div><b class="st st0" data-st="0"></b><p>The probe is learning this sack. It takes about 24 hours.</p></div>
+  </div>
+
+  <h2>Good to know</h2>
+  <ul class="plain">
+    <li>To move the probe to a new sack, hold its button for 6 seconds.</li>
+    <li>If Bluetooth cannot find the probe, press its button once and try again within 90 seconds.</li>
+    <li>If the Wi-Fi is off, the probe keeps its readings and sends them later.</li>
+    <li>If the battery is low, charge the probe with a USB-C cable.</li>
+  </ul>
+  <p class="notice warn">FeedGuard is an early warning, not an aflatoxin test. It is a student prototype and is not yet proven in a real sack. Its alarm limits are starting guesses.</p>
+  <div class="row"><button class="btn" id="hSupport"><i data-ic="mail"></i><span>Get support</span></button><button class="btn ghost" id="hUpdate"><i data-ic="download"></i><span>Check for updates</span></button></div>
+  <p class="muted" id="ver" data-no-tr></p>
+</main></section>
+
+<!-- Words for the app menu and system messages: translated here like the rest, then sent to main.js (L("…")).
+     data-w keeps the English, because the list may be translated before shell.js runs. -->
+<ul id="words" hidden>
+  <li data-w="Dashboard">Dashboard</li><li data-w="Developer tools">Developer tools</li><li data-w="Help">Help</li><li data-w="Reload">Reload</li><li data-w="Check for updates">Check for updates</li><li data-w="Quit">Quit</li><li data-w="Edit">Edit</li><li data-w="View">View</li><li data-w="Cancel">Cancel</li><li data-w="Later">Later</li><li data-w="Update now">Update now</li>
+  <li data-w="No probe found">No probe found</li><li data-w="Press the probe's button to turn its Bluetooth on, and keep it within 2 metres. To add a new probe, hold the button for 2 seconds.">Press the probe's button to turn its Bluetooth on, and keep it within 2 metres. To add a new probe, hold the button for 2 seconds.</li>
+  <li data-w="On a Mac, allow Bluetooth for FeedGuard in System Settings, Privacy &amp; Security.">On a Mac, allow Bluetooth for FeedGuard in System Settings, Privacy &amp; Security.</li><li data-w="Which probe?">Which probe?</li><li data-w="Which USB port?">Which USB port?</li>
+  <li data-w="No USB device found">No USB device found</li><li data-w="Connect the probe with a USB-C data cable. Some cables only charge.">Connect the probe with a USB-C data cable. Some cables only charge.</li>
+  <li data-w="You have the latest version">You have the latest version</li><li data-w="A new version of FeedGuard is ready">A new version of FeedGuard is ready</li><li data-w="Could not check for updates">Could not check for updates</li><li data-w="Update failed">Update failed</li><li data-w="Update not installed">Update not installed</li><li data-w="Update downloaded">Update downloaded</li>
+  <li data-w="The downloaded file did not match its published checksum, so it was deleted. Your current version keeps working.">The downloaded file did not match its published checksum, so it was deleted. Your current version keeps working.</li>
+  <li data-w="Open the file and drag FeedGuard into Applications, replacing the old one. Then open it again.">Open the file and drag FeedGuard into Applications, replacing the old one. Then open it again.</li>
+</ul>
+
+<script type="module" src="shell.js"></script>
+</body>
+</html>

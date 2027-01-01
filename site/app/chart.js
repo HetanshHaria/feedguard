@@ -34,7 +34,7 @@ export function drawChart(el, o) {
   for (const l of lines) if (l.show) s += `<path class="c-lim ${l.cls}" d="${path(t => val(l, t))}"/>`;
   const last = good.at(-1);
   s += `<circle class="c-dot" cx="${f(x(last[0]))}" cy="${f(y(last[c]))}" r="4.5"/><g class="c-cur" hidden><path d="M0 ${T}V${H - B}"/><circle r="6"/></g>`;
-  const lab = lines.filter(l => l.show).map(l => `<text class="c-lab ${l.cls}" x="${L + 6}" y="${f(Math.max(T + 11, y(val(l, ts[0])) - 6))}">${esc(l.text)}</text>`).join("");
+  const lab = lines.filter(l => l.show).map(l => `<text class="c-lab ${l.cls}" x="${L + 6}" y="${f(Math.max(T + 11, y(val(l, ts[0])) - 6))}">${esc(window.fgI18n ? fgI18n.t(l.text) : l.text)}</text>`).join("");
   el.innerHTML = `<div class="c-read" data-no-tr aria-live="off"></div><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" tabindex="0" aria-label="${esc(o.title || "")}"><g data-no-tr>${s}</g>${lab}</svg>`;
   if (o.quiet) { el.firstChild.remove(); return; }
   const svg = el.querySelector("svg"), cur = el.querySelector(".c-cur"), out = el.firstChild;

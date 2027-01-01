@@ -15,7 +15,7 @@
      anything else becomes a compact globe button that opens a menu. */
 (function () {
   "use strict";
-  var VERSION = "2.3.0-1";          // bump when the dictionaries change (cache key)
+  var VERSION = "1.0.0-1";          // bump when the dictionaries change (cache key)
   var LANGS = [
     ["en", "English", "en-IN"], ["hi", "हिन्दी", "hi-IN"], ["bn", "বাংলা", "bn-IN"], ["mr", "मराठी", "mr-IN"],
     ["te", "తెలుగు", "te-IN"], ["ta", "தமிழ்", "ta-IN"], ["gu", "ગુજરાતી", "gu-IN"], ["ur", "اردو", "ur-IN"],

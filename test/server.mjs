@@ -25,6 +25,7 @@ globalThis.fetch = async (u, o) => {
 };
 process.env.FG_REMOTE_CODE = "off";
 const { default: handler } = await import("../netlify/functions/api.mjs");
+const SEEN = {};
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".mjs": "text/javascript", ".bin": "application/octet-stream", ".webmanifest": "application/manifest+json" };
 http.createServer(async (req, res) => {
   const u = new URL(req.url, "http://localhost:" + PORT + "");
@@ -33,6 +34,9 @@ http.createServer(async (req, res) => {
     const r = await handler(new Request(u, { method: req.method, headers: req.headers, body: ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks), redirect: "manual" }), { ip: req.headers["x-test-ip"] || "127.0.0.1" });
     res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer())); return;
   }
+  // COLLECT=1: every page reports the English sentences it shows (tools/i18n-harvest.py)
+  if (process.env.COLLECT && u.pathname === "/__seen") { const b = []; for await (const c of req) b.push(c); const { page, seen } = JSON.parse(Buffer.concat(b)); SEEN[page] = [...new Set([...(SEEN[page] || []), ...seen])]; fs.writeFileSync("/tmp/fg-seen-" + PORT + ".json", JSON.stringify(SEEN)); res.writeHead(204); res.end(); return; }
+  if (process.env.COLLECT && u.pathname === "/assets/i18n.js") { res.writeHead(200, { "content-type": "text/javascript" }); res.end("window.__fgI18nCollect = true;\n" + fs.readFileSync(path.join(SITE, "assets/i18n.js")) + `\n{ let n = 0; const go = () => { const s = fgI18n.seen(); if (s.length > n) { n = s.length; navigator.sendBeacon("/__seen", JSON.stringify({ page: location.pathname, seen: s })); } }; setInterval(go, 150); addEventListener("pagehide", go); }`); return; }
   let p = path.join(SITE, decodeURIComponent(u.pathname)); if (p.endsWith("/")) p += "index.html";
   if (fs.existsSync(p) && fs.statSync(p).isDirectory()) { res.writeHead(302, { location: u.pathname + "/" + u.search }); res.end(); return; }
   if (!fs.existsSync(p)) { res.writeHead(404); res.end("nf"); return; }
