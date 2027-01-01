@@ -25,7 +25,7 @@
   var KEY = "fg-lang", root = document.documentElement;
   var FILE = location.protocol === "file:";
   // Desktop screens load from local files: newest dictionaries from the website, bundled copy as fallback.
-  var REMOTE = "https://feedguard.netlify.app/assets/i18n/";
+  var REMOTE = "https://feedguard-khetlabs.netlify.app/assets/i18n/";
   var BASE = FILE ? REMOTE : "/assets/i18n/";
 
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }

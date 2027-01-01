@@ -161,7 +161,7 @@ async function adminPortal(br, d) {
 async function desktopShell(br) {
   const c = await br.newContext({ viewport: { width: 1360, height: 900 } });
   await c.addInitScript(COLLECT);
-  await c.addInitScript(() => { window.fgDesktop = { platform: "desktop", version: "2.1.1", apiBase: "https://feedguard.netlify.app", setTheme() {}, checkUpdate() {} }; });
+  await c.addInitScript(() => { window.fgDesktop = { platform: "desktop", version: "2.1.1", apiBase: "https://feedguard-khetlabs.netlify.app", setTheme() {}, checkUpdate() {} }; });
   const p = await c.newPage(); p.on("dialog", x => x.dismiss());
   const url = "file://" + path.join(ROOT, "desktop/ui/shell.html");
   await p.goto(url); await p.waitForTimeout(1200);

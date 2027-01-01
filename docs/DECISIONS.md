@@ -19,7 +19,7 @@ All limits are **starting guesses** until a damp sack is tested against a dry on
 - The same code was tested on simulated curves written by us, not on real feed.
 
 ## Probe
-- Amber and red stay lit in deep sleep (about 1 mA per colour through 1 kΩ). Learning blinks blue every 30 s; green blinks at each reading. A light that is always on would flatten the battery.
+- Amber and red stay lit in deep sleep (about 1 mA per colour through 1 kΩ). Learning blinks blue every 30 s; green blinks at each reading. While the light is held on the battery lasts about 2 months (red) or 5 weeks (amber) instead of about 7.
 - The probe sleeps, so the phone can only find it after a button press (Bluetooth on for 90 s).
 - Hold 2 s = pairing, hold 6 s = new sack, both on letting go.
 - After a power cut the clock continues from the last stored row and is corrected at the next sync, so no row is lost.
@@ -35,3 +35,6 @@ All limits are **starting guesses** until a damp sack is tested against a dry on
 - Map: opt-in, at least 3 farms per area and per supplier, positions rounded to about 1 km when stored and 5 km when shown.
 - PDF export uses built-in fonts, which hold only Latin letters. Names in other scripts show as "[see web log]"; the web log shows them correctly and prints well.
 - BerryTwin's shop (orders, payments) was left out: the brief asks for a contact form.
+
+## Web address
+`feedguard.netlify.app` belongs to another company's product, also called FeedGuard (a Google Shopping tool). We use **`feedguard-khetlabs.netlify.app`**. Create the Netlify project with the name `feedguard-khetlabs` exactly: the firmware, apps and server all point there. Before selling anything, check the name "FeedGuard" for trademarks.

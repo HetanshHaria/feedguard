@@ -2,8 +2,8 @@
    Loaded in <head> before the CSS paints, so pages never flash the wrong colours.
    Any element with [data-theme-toggle] becomes a switch that cycles Auto → Light → Dark. */
 (function () {
-  // The website is hosted on GitHub Pages behind feedguard.netlify.app; send visitors of the raw copy to the real address.
-  if (/\.github\.io$/.test(location.hostname)) { location.replace("https://feedguard.netlify.app" + location.pathname.replace(/^\/feedguard/, "") + location.search + location.hash); return; }
+  // The website is hosted on GitHub Pages behind feedguard-khetlabs.netlify.app; send visitors of the raw copy to the real address.
+  if (/\.github\.io$/.test(location.hostname)) { location.replace("https://feedguard-khetlabs.netlify.app" + location.pathname.replace(/^\/feedguard/, "") + location.search + location.hash); return; }
   var KEY = "fg-theme", root = document.documentElement;
   var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
   function mode() { try { var m = localStorage.getItem(KEY); return m === "light" || m === "dark" ? m : "auto"; } catch (e) { return "auto"; } }

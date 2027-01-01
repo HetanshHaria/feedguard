@@ -10,7 +10,7 @@ import { riskNew, riskStep, baselineAt, RISK_DEFAULT, F } from "./risk.mjs";
 import { LANGS, words } from "./strings.mjs";
 import { makePdf } from "./pdf.mjs";
 
-const VERSION = "1.0.0", SITE = "https://feedguard.netlify.app";
+const VERSION = "1.0.0", SITE = "https://feedguard-khetlabs.netlify.app";
 const CODE_TTL = 10 * 60 * 1000;           // sign-in codes last 10 minutes
 const SESSION_TTL = 60 * 24 * 3600 * 1000; // app sessions last 60 days
 const ADMIN_TTL = 12 * 3600 * 1000;        // admin sessions last 12 hours
@@ -83,7 +83,7 @@ function mailShell(title, bodyHtml) {
   return `<!doctype html><html><body style="margin:0;background:#fff8e1;font-family:Segoe UI,Arial,sans-serif">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
 <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #f2dfb8">
-<tr><td align="left" style="background:#ffffff;padding:20px 26px 16px;border-bottom:4px solid #F57F17"><a href="https://feedguard.netlify.app" style="text-decoration:none"><img src="https://feedguard.netlify.app/assets/email-logo.png" width="200" height="54" alt="FeedGuard" style="display:block;border:0;outline:none;width:200px;height:auto;max-width:200px;font-family:Segoe UI,Arial,sans-serif;font-size:22px;font-weight:700;color:#F57F17"></a></td></tr>
+<tr><td align="left" style="background:#ffffff;padding:20px 26px 16px;border-bottom:4px solid #F57F17"><a href="https://feedguard-khetlabs.netlify.app" style="text-decoration:none"><img src="https://feedguard-khetlabs.netlify.app/assets/email-logo.png" width="200" height="54" alt="FeedGuard" style="display:block;border:0;outline:none;width:200px;height:auto;max-width:200px;font-family:Segoe UI,Arial,sans-serif;font-size:22px;font-weight:700;color:#F57F17"></a></td></tr>
 <tr><td style="padding:26px;color:#241c0e;font-size:15px;line-height:1.55">
 <h1 style="font-size:21px;margin:0 0 12px">${esc(title)}</h1>${bodyHtml}</td></tr>
 <tr><td style="padding:16px 26px;background:#fff8e1;color:#7a6a48;font-size:12px">
@@ -211,10 +211,10 @@ async function authVerify(body, req, forAdmin) {
       await sendMail({ to: email, subject: "Welcome to FeedGuard",
         html: mailShell("Welcome to FeedGuard", `<p>Your account is ready.</p>
 <p><b>Next steps</b></p><ol>
-<li>Use the FeedGuard app (<a href="https://feedguard.netlify.app/download/">download</a>) and enter the activation code printed inside your kit box (Account → Activate kit).</li>
+<li>Use the FeedGuard app (<a href="https://feedguard-khetlabs.netlify.app/download/">download</a>) and enter the activation code printed inside your kit box (Account → Activate kit).</li>
 <li>Hold the button on each probe for 2 seconds and pair it from the app.</li>
 <li>Push the probe into a feed sack, and add that sack in the app. It learns the sack for 24 hours, then the light turns green.</li></ol>
-<p>Questions? Reply to this email or use <a href="https://feedguard.netlify.app/support/">Support</a>.</p>`),
+<p>Questions? Reply to this email or use <a href="https://feedguard-khetlabs.netlify.app/support/">Support</a>.</p>`),
         replyTo: env("FEEDGUARD_SUPPORT_EMAIL") || undefined });
     } catch { /* a welcome email failing must not block sign-in */ }
   }
@@ -1225,11 +1225,11 @@ async function adminRoute(req, url, path, method, body) {
     }
     const first = name ? esc(name.split(" ")[0]) : "there";
     const appPart = kind !== "admin" ? `<p><b>Get the FeedGuard app</b> for Windows, Mac, Android or iPhone, then sign in with this email address (${esc(email)}) — we'll email you a 6-digit code each time.</p>
-<p><a href="https://feedguard.netlify.app/download/" style="display:inline-block;background:#F57F17;color:#fff;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700">Download FeedGuard</a></p>
+<p><a href="https://feedguard-khetlabs.netlify.app/download/" style="display:inline-block;background:#F57F17;color:#fff;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700">Download FeedGuard</a></p>
 ${kitCode ? `<p>Your kit activation code (Account → Activate kit):</p><p style="font-size:22px;font-weight:800;letter-spacing:3px;color:#F57F17">${kitCode}</p>` : ""}
-<p>New to FeedGuard? <a href="https://feedguard.netlify.app/app/sim/">See the live simulation</a> or watch the <a href="https://feedguard.netlify.app/media/feedguard-setup.mp4">setup video</a>.</p>` : "";
+<p>New to FeedGuard? <a href="https://feedguard-khetlabs.netlify.app/app/sim/">See the live simulation</a> or watch the <a href="https://feedguard-khetlabs.netlify.app/media/feedguard-setup.mp4">setup video</a>.</p>` : "";
     const adminPart = kind !== "app" ? `<p><b>You've been made a FeedGuard administrator.</b> Open the admin portal and sign in with this email address (${esc(email)}):</p>
-<p><a href="https://feedguard.netlify.app/admin/" style="display:inline-block;background:#2e7d32;color:#fff;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700">Open the admin portal</a></p>` : "";
+<p><a href="https://feedguard-khetlabs.netlify.app/admin/" style="display:inline-block;background:#2e7d32;color:#fff;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700">Open the admin portal</a></p>` : "";
     try {
       await sendMail({ to: email, replyTo: who, subject: kind === "app" ? "You're invited to FeedGuard" : kind === "admin" ? "You're invited to the FeedGuard admin portal" : "You're invited to FeedGuard and its admin portal",
         html: mailShell("You're invited to FeedGuard", `<p>Hi ${first},</p><p>${esc(who)} invited you to FeedGuard — a probe for cattle-feed sacks that warns you before mouldy feed reaches your animals.</p>
@@ -1244,8 +1244,8 @@ ${note ? `<div style="white-space:pre-wrap;background:#fff8e1;padding:12px;borde
     const x = await get("invite/" + clean(body.id, 20)); if (!x) return json(404, { error: "No such invite." });
     try { await sendMail({ to: x.email, replyTo: who, subject: "Reminder: you're invited to FeedGuard",
       html: mailShell("A reminder from FeedGuard", `<p>Hi ${esc(x.name ? x.name.split(" ")[0] : "there")},</p><p>Just a reminder that ${esc(x.by)} invited you to FeedGuard.</p>
-${x.kind !== "admin" ? `<p><a href="https://feedguard.netlify.app/download/">Download the FeedGuard app</a> and sign in with ${esc(x.email)}.</p>` : ""}
-${x.kind !== "app" ? `<p><a href="https://feedguard.netlify.app/admin/">Open the admin portal</a> and sign in with ${esc(x.email)}.</p>` : ""}`) }); }
+${x.kind !== "admin" ? `<p><a href="https://feedguard-khetlabs.netlify.app/download/">Download the FeedGuard app</a> and sign in with ${esc(x.email)}.</p>` : ""}
+${x.kind !== "app" ? `<p><a href="https://feedguard-khetlabs.netlify.app/admin/">Open the admin portal</a> and sign in with ${esc(x.email)}.</p>` : ""}`) }); }
     catch (e) { return json(502, { error: "Could not send: " + e.message }); }
     x.sends = (x.sends || 1) + 1; x.last = now(); await set("invite/" + x.id, x);
     return json(200, { ok: true, invite: x });

@@ -42,7 +42,7 @@
 
 #define FW_VERSION "1.0.0"
 #define HW_MODEL   "fg-c3"
-#define API_HOST   "feedguard.netlify.app"
+#define API_HOST   "feedguard-khetlabs.netlify.app"
 #define PIN_SDA 6
 #define PIN_SCL 7
 #define PIN_BTN 3

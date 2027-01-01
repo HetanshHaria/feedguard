@@ -6,9 +6,9 @@
    "model": "fg-c3",
    "channel": "stable",
    "size": 1514560,
-   "sha256": "049092d01368ef9a337d7b7cca010ae1e07387e69958fa55bcc1f1593613d16d",
+   "sha256": "52b8ded817b675e185014e053065ce5fff87b3424ec6c0f9552674e6fa0d822d",
    "file": "/firmware/feedguard-1.0.0.bin",
-   "published": 1798821265635,
+   "published": 1798821602557,
    "notes": "First FeedGuard firmware."
   }
  ],
@@ -34,7 +34,7 @@
    {
     "offset": 65536,
     "file": "/firmware/feedguard-1.0.0.bin",
-    "sha256": "049092d01368ef9a337d7b7cca010ae1e07387e69958fa55bcc1f1593613d16d"
+    "sha256": "52b8ded817b675e185014e053065ce5fff87b3424ec6c0f9552674e6fa0d822d"
    }
   ]
  }
