@@ -2,15 +2,15 @@
  "desktop": {
   "version": "1.0.0",
   "min": "1.0.0",
-  "url": "",
-  "sha256": "",
+  "url": "https://github.com/HetanshHaria/feedguard/releases/download/v1.0.0/FeedGuard-Setup-1.0.0.exe",
+  "sha256": "825da0606fec4dedc54f4f37779100488f12f020ed4889bf7d41d28011e14174",
   "notes": ""
  },
  "mac": {
   "version": "1.0.0",
   "min": "1.0.0",
-  "url": "",
-  "sha256": "",
+  "url": "https://github.com/HetanshHaria/feedguard/releases/download/v1.0.0/FeedGuard-1.0.0-mac.dmg",
+  "sha256": "f722320707a85a53807791d631a727b5dc0b928ddd45218745d60b7d94c6b5e6",
   "notes": ""
  },
  "android": {

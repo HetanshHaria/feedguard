@@ -86,3 +86,6 @@ node test/risk.mjs          # alarm logic: firmware C++ and server JS on simulat
 test/firmware.sh            # firmware files and checksums
 node tools/i18n-check.mjs   # translations
 ```
+
+## Honest status
+Nothing here has run on a real probe yet. Everything was tested on computers: the server with fake email, the alarm logic with sack curves we wrote ourselves, Bluetooth against a fake probe. Before a field trial, bench-test: SCD41 readings inside a real dry and a real damp sack, the alarm limits, the real battery current, and Bluetooth with real phones. The translations have not been read by native speakers. Details: `docs/HANDOVER.md`.
