@@ -1,4 +1,4 @@
-// Root CAs for HTTPS to berrytwin.netlify.app (Let's Encrypt, DigiCert, Google Trust Services).
+// Root CAs for HTTPS to feedguard-khetlabs.netlify.app (Let's Encrypt, DigiCert, Google Trust Services).
 #pragma once
 static const char ROOT_CAS[] PROGMEM = R"PEM(
 -----BEGIN CERTIFICATE-----

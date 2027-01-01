@@ -15,7 +15,7 @@ All limits are **starting guesses** until a damp sack is tested against a dry on
 - Learning 24 h. If CO₂ already rises by more than 120 ppm during learning, the first 6 hours are taken as normal, so mould is not learned as normal. A sack at 2,500 ppm turns red even while learning.
 - The baseline adapts slowly (about 5 days), only while green, and never more than 100 ppm above the learned level.
 - Amber: 250 ppm above normal, or rising 40 ppm/h over 6 h, or 1,200 ppm, or RH ≥ 70% with ≥ 25 °C for 2 h. In the monsoon the damp-air rule may make most sacks amber: expect to tune it.
-- Red: 900 ppm above normal, or 2,500 ppm, or clearly high for 36 h. **Red never clears by itself**: opening a mouldy sack lets the CO₂ out, and a falling number would look like "safe". It ends with a new sack, or "dried".
+- Red: 900 ppm above normal, or 2,500 ppm, or clearly high for 36 h. **Red never clears by itself**: opening a mouldy sack lets the CO₂ out, and a falling number would look like "safe". It ends only with a new sack. Drying a red sack does not reset it: drying stops mould, but aflatoxin already made stays in the feed.
 - The same code was tested on simulated curves written by us, not on real feed.
 
 ## Probe

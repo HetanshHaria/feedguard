@@ -63,7 +63,7 @@ await call("/me", { settings: { quiet: { on: false } } }, s); await ingest("v", 
 await call("/me", { settings: { quiet: q } }, s); await ingest("v", [0, 1, 2, 3, 4, 5, 6].map(i => [now - 20 + i, 5000, 76, 29, 80, 3, 0])); ok(push().at(-1).data.state === 3, "red ignores quiet hours");
 // actions
 ok((await call(`/sacks/${A.id}/action`, { action: "discarded" }, s)).status_ === 400, "discarding needs a reason"); ok((await call(`/sacks/${A.id}/action`, { action: "moved", place: "Shed 2" }, s)).sack.place === "Shed 2", "sack moved");
-ok((await call(`/sacks/${A.id}/action`, { action: "dried" }, s)).sack.state === 0, "dried sack starts learning again");
+ok((await call(`/sacks/${A.id}/action`, { action: "dried" }, s)).status_ === 400, "a red sack cannot be marked dried"); ok((await call(`/sacks/${Bk.id}/action`, { action: "dried" }, s)).sack.state === 0, "a dried sack starts learning again");
 // config
 ok((await call(`/devices/${D.a}/config`, { config: { amber_rise_ppm: 300, junk: 5 } }, s)).device.cfg_ver === 2, "settings saved"); ok((await call(`/devices/${D.a}/config`, { config: { amber_rise_ppm: 950 } }, s)).status_ === 400, "amber above red refused"); ok((await ingest("a", [])).config.amber_rise_ppm === 300, "probe receives the new settings");
 // --- sharing with a dairy

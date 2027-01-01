@@ -20,7 +20,7 @@ export function bleSupported() {
   if (nativeBridge()) return { ok: true, via: "app" };
   if (navigator.bluetooth) return { ok: true, via: "web" };
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
-  return { ok: false, why: ios ? "On iPhone, add a probe with its Wi-Fi code and update firmware over Wi-Fi. Bluetooth-only tools (log download, live readings) need the Android, Windows or Mac app." :
+  return { ok: false, why: ios ? "iPhone browsers can't use Bluetooth. Use the FeedGuard phone app, or add the probe with its Wi-Fi code." :
                                  "This browser can't use Bluetooth. Use Chrome or Edge, the Windows app, or the phone app." };
 }
 
@@ -68,7 +68,8 @@ function callNative(op, extra = {}, timeout = 30000) {
 }
 const b64 = u8 => { let s = ""; for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); };
 class NativeTransport {
-  async connect() { (listeners.__disc ||= []).push(() => this.onDisconnect && this.onDisconnect()); return callNative("connect", {}, 40000); }
+  async connect() { for (const k in listeners) delete listeners[k];   // one probe at a time: drop the last one's listeners
+    (listeners.__disc ||= []).push(() => this.onDisconnect && this.onDisconnect()); return callNative("connect", {}, 40000); }
   async subscribe(k, cb) { (listeners[k] ||= []).push(cb); return callNative("subscribe", { key: k }); }
   async read(k) { return callNative("read", { key: k }); }
   async write(k, data, noResponse = false) {

@@ -5,21 +5,32 @@
   publish = "netlify/public"
   functions = "netlify/functions"
   command = ""
+  # Deploy only when the loader, its bundle or this file changed: every deploy costs credits.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify.toml netlify/functions netlify/public"
 
 [functions]
   node_bundler = "esbuild"
 
+# Netlify adds these only to files it holds itself, not to the pages proxied from GitHub Pages
+# below. So /admin/ also refuses to run inside a frame, and /log/ carries a no-referrer meta tag.
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "geolocation=(self), bluetooth=(self), serial=(self)"
+    Permissions-Policy = "geolocation=(self), bluetooth=(self), serial=(self), camera=(), microphone=()"
 
 [[headers]]
   for = "/admin/*"
   [headers.values]
     X-Frame-Options = "DENY"
+    X-Robots-Tag = "noindex"
+
+# The address of a log page is the key to the log: never pass it on to other sites.
+[[headers]]
+  for = "/log/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
     X-Robots-Tag = "noindex"
 
 [[headers]]
@@ -71,14 +82,14 @@
   force = true
 
 [[redirects]]
-  from = "/application/*"
-  to = "https://hetanshharia.github.io/feedguard/application/:splat"
+  from = "/assets/*"
+  to = "https://hetanshharia.github.io/feedguard/assets/:splat"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/assets/*"
-  to = "https://hetanshharia.github.io/feedguard/assets/:splat"
+  from = "/dairy/*"
+  to = "https://hetanshharia.github.io/feedguard/dairy/:splat"
   status = 200
   force = true
 
@@ -89,26 +100,20 @@
   force = true
 
 [[redirects]]
-  from = "/driver/*"
-  to = "https://hetanshharia.github.io/feedguard/driver/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
   from = "/firmware/*"
   to = "https://hetanshharia.github.io/feedguard/firmware/:splat"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/iphone/*"
-  to = "https://hetanshharia.github.io/feedguard/iphone/:splat"
+  from = "/legal/*"
+  to = "https://hetanshharia.github.io/feedguard/legal/:splat"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/legal/*"
-  to = "https://hetanshharia.github.io/feedguard/legal/:splat"
+  from = "/log/*"
+  to = "https://hetanshharia.github.io/feedguard/log/:splat"
   status = 200
   force = true
 
@@ -129,10 +134,3 @@
   to = "https://hetanshharia.github.io/feedguard/vendor/:splat"
   status = 200
   force = true
-
-[[redirects]]
-  from = "/pages/*"
-  to = "https://hetanshharia.github.io/feedguard/pages/:splat"
-  status = 200
-  force = true
-

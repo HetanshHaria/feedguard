@@ -1237,10 +1237,10 @@ var MailError = class extends Error {
   }
 };
 function mailShell(title, bodyHtml) {
-  return `<!doctype html><html><body style="margin:0;background:#fff8e1;font-family:Segoe UI,Arial,sans-serif">
+  return `<!doctype html><html><body style="margin:0;background:#f7f8f4;font-family:Segoe UI,Arial,sans-serif">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
 <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #f2dfb8">
-<tr><td align="left" style="background:#ffffff;padding:20px 26px 16px;border-bottom:4px solid #F57F17"><a href="https://feedguard-khetlabs.netlify.app" style="text-decoration:none"><img src="https://feedguard-khetlabs.netlify.app/assets/email-logo.png" width="200" height="54" alt="FeedGuard" style="display:block;border:0;outline:none;width:200px;height:auto;max-width:200px;font-family:Segoe UI,Arial,sans-serif;font-size:22px;font-weight:700;color:#F57F17"></a></td></tr>
+<tr><td align="left" style="background:#ffffff;padding:20px 26px 16px;border-bottom:4px solid #135235"><a href="https://feedguard-khetlabs.netlify.app" style="text-decoration:none"><img src="https://feedguard-khetlabs.netlify.app/assets/email-logo.png" width="200" height="54" alt="FeedGuard" style="display:block;border:0;outline:none;width:200px;height:auto;max-width:200px;font-family:Segoe UI,Arial,sans-serif;font-size:22px;font-weight:700;color:#135235"></a></td></tr>
 <tr><td style="padding:26px;color:#241c0e;font-size:15px;line-height:1.55">
 <h1 style="font-size:21px;margin:0 0 12px">${esc(title)}</h1>${bodyHtml}</td></tr>
 <tr><td style="padding:16px 26px;background:#fff8e1;color:#7a6a48;font-size:12px">
@@ -1315,7 +1315,7 @@ async function authRequest(body, req, forAdmin) {
   const html = mailShell(forAdmin ? "Your admin sign-in code" : "Your FeedGuard sign-in code", `
 <p>${first ? "Hi " + esc(first) + "," : "Hello,"}</p>
 <p>Use this code to sign in${forAdmin ? " to the FeedGuard admin portal" : ""}:</p>
-<p style="font-size:34px;letter-spacing:8px;font-weight:800;color:#F57F17;margin:18px 0">${code}</p>
+<p style="font-size:34px;letter-spacing:8px;font-weight:800;color:#182D42;margin:18px 0">${code}</p>
 <p>It works once and expires in 10 minutes. If you did not ask for it, you can ignore this email.</p>`);
   try {
     await sendMail({
@@ -2338,6 +2338,7 @@ async function route(req, url, path, method, body, context) {
       if (!(a in ACTIONS)) return json(400, { error: "Unknown action." });
       if (a === "discarded" && !reason) return json(400, { error: "Say why the sack was discarded." });
       if (x.status !== "open") return json(400, { error: "This sack is closed." });
+      if (a === "dried" && x.state === 3) return json(400, { error: "A red sack can't be made safe by drying. Do not feed it to animals." });
       await logAct(x.id, { kind: a, reason, text: clean(body.text, 300), by: email });
       if (a === "moved") {
         if (body.place != null) x.place = clean(body.place, 40);
@@ -2898,8 +2899,8 @@ async function adminRoute(req, url, path, method, body) {
     }
     const first = name ? esc(name.split(" ")[0]) : "there";
     const appPart = kind !== "admin" ? `<p><b>Get the FeedGuard app</b> for Windows, Mac, Android or iPhone, then sign in with this email address (${esc(email)}) \u2014 we'll email you a 6-digit code each time.</p>
-<p><a href="https://feedguard-khetlabs.netlify.app/download/" style="display:inline-block;background:#F57F17;color:#fff;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700">Download FeedGuard</a></p>
-${kitCode ? `<p>Your kit activation code (Account \u2192 Activate kit):</p><p style="font-size:22px;font-weight:800;letter-spacing:3px;color:#F57F17">${kitCode}</p>` : ""}
+<p><a href="https://feedguard-khetlabs.netlify.app/download/" style="display:inline-block;background:#182D42;color:#fff;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700">Download FeedGuard</a></p>
+${kitCode ? `<p>Your kit activation code (Account \u2192 Activate kit):</p><p style="font-size:22px;font-weight:800;letter-spacing:3px;color:#182D42">${kitCode}</p>` : ""}
 <p>New to FeedGuard? <a href="https://feedguard-khetlabs.netlify.app/app/sim/">See the live simulation</a> or watch the <a href="https://feedguard-khetlabs.netlify.app/media/feedguard-setup.mp4">setup video</a>.</p>` : "";
     const adminPart = kind !== "app" ? `<p><b>You've been made a FeedGuard administrator.</b> Open the admin portal and sign in with this email address (${esc(email)}):</p>
 <p><a href="https://feedguard-khetlabs.netlify.app/admin/" style="display:inline-block;background:#2e7d32;color:#fff;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700">Open the admin portal</a></p>` : "";

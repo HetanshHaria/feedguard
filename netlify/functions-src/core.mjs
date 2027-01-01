@@ -852,6 +852,7 @@ async function route(req, url, path, method, body, context) {
       if (!(a in ACTIONS)) return json(400, { error: "Unknown action." });
       if (a === "discarded" && !reason) return json(400, { error: "Say why the sack was discarded." });
       if (x.status !== "open") return json(400, { error: "This sack is closed." });
+      if (a === "dried" && x.state === 3) return json(400, { error: "A red sack can't be made safe by drying. Do not feed it to animals." });   // drying stops mould but leaves the toxin
       await logAct(x.id, { kind: a, reason, text: clean(body.text, 300), by: email });
       if (a === "moved") { if (body.place != null) x.place = clean(body.place, 40); await putSack(x); }
       if (ACTIONS[a]) { if (dev) { await unassign(dev); await set("dev/" + dev.id, dev); } const y = await getSack(email, x.id); y.status = ACTIONS[a]; y.closed = now(); y.reason = reason; await putSack(y); await del("sys/map"); return json(200, { ok: true, sack: publicSack(y) }); }
