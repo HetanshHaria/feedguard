@@ -1,13 +1,17 @@
-# Builds the two real Android apps (FeedGuard and FeedGuard Driver) on GitHub's servers
-# and publishes the APKs as a GitHub Release, which is what the website's Download page links to.
+# Builds the two Android apps (FeedGuard and FeedGuard Dairy) on GitHub's servers and attaches the APKs,
+# each with its SHA-256, to the GitHub release v<version>, which the website's Download page links to.
+# Optional repository settings (Settings → Secrets and variables → Actions), see mobile/README.md:
+#   variables EXPO_OWNER, EAS_PROJECT_ID, EAS_PROJECT_ID_DAIRY: updates over the air, and phone alerts in FeedGuard
+#   secret GOOGLE_SERVICES_JSON (the file's text): phone alerts in FeedGuard
 name: Android apps
 on:
   push:
     branches: [main]
-    paths: ["mobile/**", "driver/**", ".github/workflows/android.yml"]
+    paths: ["mobile/**", "dairy/**", ".github/workflows/android.yml"]
   workflow_dispatch:
 permissions:
   contents: write
+concurrency: android
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,17 +21,24 @@ jobs:
         include:
           - app: mobile
             out: FeedGuard
-          - app: driver
-            out: FeedGuard-Driver
+            project: EAS_PROJECT_ID
+          - app: dairy
+            out: FeedGuard-Dairy
+            project: EAS_PROJECT_ID_DAIRY
     defaults:
       run:
         working-directory: ${{ matrix.app }}
+    env:
+      EXPO_NO_TELEMETRY: 1
+      EXPO_OWNER: ${{ vars.EXPO_OWNER }}
+      EAS_PROJECT_ID: ${{ vars[matrix.project] }}
     steps:
       - uses: actions/checkout@v4
       - name: Skip if this version is already published
-        # Rebuilding an unchanged version would replace its APK and break the checksum the apps verify.
+        # Building a published version again would change its APK and break the checksum people verify.
         run: |
           V=$(node -p "require('./package.json').version")
+          echo "V=$V" >> $GITHUB_ENV
           code=$(curl -s -o /dev/null -w "%{http_code}" -I -L "https://github.com/${{ github.repository }}/releases/download/v$V/${{ matrix.out }}-$V.apk")
           if [ "$code" = "200" ]; then echo "SKIP=1" >> $GITHUB_ENV; echo "${{ matrix.out }} $V is already published, skipping"; fi
       - uses: actions/setup-node@v4
@@ -38,12 +49,15 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         if: env.SKIP != '1'
-      - run: npm ci
+      - run: npm ci && npx tsc --noEmit
         if: env.SKIP != '1'
+      - name: Firebase file for phone alerts (if set)
+        if: env.SKIP != '1' && matrix.app == 'mobile'
+        env: { FILE: "${{ secrets.GOOGLE_SERVICES_JSON }}" }
+        run: if [ -n "$FILE" ]; then printf '%s' "$FILE" > google-services.json; else echo "No GOOGLE_SERVICES_JSON secret, this APK has no phone alerts"; fi
       - name: Generate the native Android project
         if: env.SKIP != '1'
         run: npx expo prebuild --platform android --no-install --clean
-        env: { EXPO_NO_TELEMETRY: 1 }
       - name: Build the release APK
         if: env.SKIP != '1'
         working-directory: ${{ matrix.app }}/android
@@ -51,11 +65,9 @@ jobs:
       - name: Name and checksum
         if: env.SKIP != '1'
         run: |
-          V=$(node -p "require('./package.json').version")
-          echo "V=$V" >> $GITHUB_ENV
           mkdir -p ../dist
           cp android/app/build/outputs/apk/release/app-release.apk ../dist/${{ matrix.out }}-$V.apk
-          (cd ../dist && sha256sum ${{ matrix.out }}-$V.apk > ${{ matrix.out }}-$V.apk.sha256)
+          cd ../dist && sha256sum ${{ matrix.out }}-$V.apk > ${{ matrix.out }}-$V.apk.sha256
       - uses: actions/upload-artifact@v4
         if: env.SKIP != '1'
         with: { name: "${{ matrix.out }}-apk", path: "dist/*" }
@@ -67,8 +79,9 @@ jobs:
           files: dist/*
           make_latest: true
           body: |
-            Android apps for FeedGuard ${{ env.V }}.
-            - **FeedGuard** (owners): `FeedGuard-${{ env.V }}.apk`
-            - **FeedGuard Driver** (drivers): `FeedGuard-Driver-${{ env.V }}.apk`
-            Install: download the APK on the phone, open it, allow "Install unknown apps" for your browser.
-            iPhone: open https://feedguard.netlify.app/iphone in Safari and add it to the Home Screen.
+            FeedGuard ${{ env.V }}. Android apps:
+            - **FeedGuard** (farmers): `FeedGuard-${{ env.V }}.apk`
+            - **FeedGuard Dairy** (dairy and co-operative staff): `FeedGuard-Dairy-${{ env.V }}.apk`
+
+            Install: download the APK on the phone, open it and allow "Install unknown apps" for your browser.
+            iPhone: open https://feedguard-khetlabs.netlify.app/app/ in Safari and add it to the Home Screen.

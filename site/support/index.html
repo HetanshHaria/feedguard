@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="fgw">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help | FeedGuard</title>
+<meta name="description" content="Help with the FeedGuard probe and app: lights, button, Bluetooth, Wi-Fi, calibration and battery.">
+<meta name="theme-color" content="#135235">
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/assets/app-icon-180.png">
+<script src="/assets/theme.js"></script>
+<script src="/assets/i18n.js"></script>
+<link rel="stylesheet" href="/assets/fg.css">
+</head>
+<body>
+<header class="w-nav" id="top"></header>
+<main class="w-page"><div class="wrap">
+<h1>Help with your probe</h1>
+<div class="notice warn" style="margin:20px 0 0;max-width:70ch">If a sack smells musty, has lumps or looks mouldy, do not feed it, even when the light is green.</div>
+<h2 id="lights">What the lights mean</h2>
+<table class="w-tbl"><tbody>
+<tr><th data-c="0"></th><td>A short blue blink about every 30 seconds.</td><td>The probe is learning this sack. It takes about 24 hours.</td></tr>
+<tr><th data-c="1"></th><td>Only a very short green flash at each reading. Press the button to see it.</td><td>This sack is fine.</td></tr>
+<tr><th data-c="2"></th><td>Amber stays on.</td><td>Feed this sack first, within 2–3 days, or spread it in the sun to dry.</td></tr>
+<tr><th data-c="3"></th><td>Red stays on. The probe beeps, and beeps again every 6 hours.</td><td>Do not feed this to animals. Keep it away from the other sacks.</td></tr>
+</tbody></table>
+<h2 id="button">What the button does</h2>
+<table class="w-tbl"><tbody>
+<tr><th>Press once</th><td>The light shows the state for 3 seconds. Then white blinks show the battery: 3 is good, 2 is half, 1 is low. Bluetooth is on for 90 seconds. On red, the beep stops for 12 hours and the light stays red.</td></tr>
+<tr><th>Hold 2 seconds, then let go</th><td>Pairing starts. Use this to add the probe to your app.</td></tr>
+<tr><th>Hold 6 seconds, then let go</th><td>The probe is in a new sack. It beeps twice and starts learning again.</td></tr>
+</tbody></table>
+<h2 id="fix">Something is not working</h2>
+<div class="w-faq"><details><summary>My phone cannot find the probe</summary><p>The probe sleeps to save battery. Press its button first, then search again within 90 seconds. Stand close to it and turn Bluetooth on in the phone.</p><p>On a computer or Android phone, use Chrome. On an iPhone, pair with the 6-digit Wi-Fi code.</p></details><details><summary>The probe does not connect to Wi-Fi</summary><p>The probe uses 2.4 GHz Wi-Fi only. If your router has two networks, choose the one without "5G" in its name. For a phone hotspot, choose 2.4 GHz or "maximise compatibility".</p><p>Check the Wi-Fi password, and try with the probe closer to the router.</p></details><details><summary>There is no Wi-Fi at my farm</summary><p>That is fine. The light and the beep work without internet. To bring the readings to your phone, press the probe's button, stand near it and open the app.</p><p>Without Wi-Fi, your phone hears about amber or red only when it collects the readings.</p></details><details><summary>The app says the probe is offline</summary><p>The app has not heard from it for some hours. Press the probe's button and sync by Bluetooth. If no light shows, charge it with a USB-C cable.</p></details><details><summary>CO₂ looks wrong, or all sacks show amber</summary><p>Calibrate the probe in fresh air. Take it outdoors, away from people, animals and smoke. In the app, open the probe and choose calibration, then leave it there for 5 minutes. Do not breathe on it.</p><p>In wet weather the damp-air rule can turn many sacks amber. The limits are starting guesses and can be changed in the probe's settings.</p></details><details><summary>The battery is low</summary><p>Charge the probe with a USB-C cable. When the battery is very low, the probe turns Wi-Fi and the steady light off and keeps the alarm running.</p><p>The battery life is calculated, not yet measured. Expect it to be shorter when amber or red is on.</p></details><details><summary>The sign-in code does not arrive</summary><p>Look in the spam folder and check the spelling of your email address. A code works for 10 minutes. After 4 tries, wait 10 minutes before you ask again.</p></details></div>
+<h2 id="faq">Common questions</h2>
+<div class="w-faq"><details><summary>Does FeedGuard measure aflatoxin?</summary><p>No. It measures CO₂, humidity and temperature, which change when mould grows. Only a lab test can measure aflatoxin.</p></details><details><summary>Can I trust a green light?</summary><p>Green means the probe has not noticed a change. It is not proof that the feed is safe. FeedGuard is a prototype and has not yet been proven in a real sack.</p></details><details><summary>What do I do with a red sack?</summary><p>Do not feed it to any animal. Keep it away from the other sacks. Ask your dairy or vet before you throw it away or test it.</p><p>A red light does not clear by itself, even if the numbers fall. In the app, mark the sack as dried or discarded.</p></details><details><summary>How do I use the probe in the next sack?</summary><p>Push it into the new sack, hold the button for 6 seconds and let go. In the app, give the new sack a name.</p></details><details><summary>Who can see my sacks?</summary><p>Only you, and a dairy that you give a code or a log link. You can turn both off at any time.</p></details><details><summary>How do I use the app without the store?</summary><p>Open the web app and add it to your Home Screen. The <a href="/download/">download page</a> shows how.</p></details></div>
+<h2 id="ask">Ask us</h2><div style="max-width:560px"><form data-support="Help"></form></div>
+</div></main>
+<footer class="w-foot" id="foot"></footer>
+<script type="module" src="/support/site.js"></script>
+<script type="module">
+import { stateChip } from "/assets/icons.js";
+document.querySelectorAll("[data-c]").forEach(e => e.innerHTML = stateChip(+e.dataset.c));
+</script>
+</body></html>

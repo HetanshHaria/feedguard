@@ -55,6 +55,7 @@ class WebTransport {
 let seq = 0; const waiting = new Map(); const listeners = {};
 window.__fgNative = msg => {
   if (msg.event === "notify") { (listeners[msg.key] || []).forEach(f => f(msg.data)); return; }
+  if (msg.event === "signedout") { window.__fgSignedOut?.(); return; }
   if (msg.event === "disconnected") { (listeners.__disc || []).forEach(f => f()); return; }
   const w = waiting.get(msg.id); if (!w) return; waiting.delete(msg.id);
   msg.ok ? w.res(msg.result) : w.rej(new Error(msg.error || "Bluetooth error"));

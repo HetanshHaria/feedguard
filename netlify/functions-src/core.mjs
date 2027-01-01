@@ -114,7 +114,7 @@ async function sendMail({ to, subject, html, text, replyTo }) {
     if (/sender/i.test(why)) why += " — verify the sender address in Brevo → Senders.";
     throw new MailError(why, "BREVO_" + r.status);
   }
-  await set(`mail/${now()}-${rand(3)}`, { t: now(), to: body.to.map(x => x.email), subject, id: out.messageId || null });
+  await set(`mail/${now()}-${rand(3)}`, { t: now(), to: body.to.map(x => x.email), subject: subject.replace(/\b\d{6}\b/g, "······"), id: out.messageId || null });
   return out.messageId || true;
 }
 
@@ -790,6 +790,18 @@ async function route(req, url, path, method, body, context) {
     await set("acct/" + email, me);
     if (body.map_opt_in !== undefined || body.village != null || body.geo !== undefined) await del("sys/map");
     return json(200, { ok: true, account: publicAcct(me) });
+  }
+  if (path === "/me/delete" && method === "POST") {      // everything of this person, now and for good
+    if (body.confirm !== "DELETE") return json(400, { error: "Type DELETE to confirm." });
+    const o = await own(email), wipe = async p => { const ks = await list(p); for (let i = 0; i < ks.length; i += 20) await Promise.all(ks.slice(i, i + 20).map(del)); };
+    for (const x of await sacksOf(email)) await del("act/" + x.id);
+    for (const d of await devicesOf(email)) { d.sack = null; await dropDevice(d); await wipe(`rd/${d.id}/`); await del("dev/" + d.id); }
+    for (const x of await all(`shareidx/${o}/`)) { const sh = await get("share/" + x.code); if (sh) { sh.revoked = true; sh.owner = ""; await set("share/" + x.code, sh); } await del("visits/" + x.code); }
+    for (const x of await all(`explidx/${o}/`)) await del("explink/" + x.id);
+    for (const p of ["sack", "devidx", "shareidx", "explidx"]) await wipe(`${p}/${o}/`);
+    for (const k of await list("ticket/")) { const x = await get(k); if (x?.email === email) await del(k); }
+    for (const k of await list("sess/")) { const x = await get(k); if (x?.email === email && x.kind === "user") await del(k); }
+    await del("alert/" + email); await del("acct/" + email); await del("sys/map"); return json(200, { ok: true });
   }
   if (path === "/push" && method === "POST") {
     const token = clean(body.token, 200);

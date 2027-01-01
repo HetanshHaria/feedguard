@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" class="fgw">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get the app | FeedGuard</title>
+<meta name="description" content="Get FeedGuard for Android, iPhone, Windows and Mac, or add the web app to your Home Screen.">
+<meta name="theme-color" content="#135235">
+<link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/assets/app-icon-180.png">
+<script src="/assets/theme.js"></script>
+<script src="/assets/i18n.js"></script>
+<link rel="stylesheet" href="/assets/fg.css">
+</head>
+<body>
+<header class="w-nav" id="top"></header>
+<main class="w-page"><div class="wrap">
+<h1>Get the FeedGuard app</h1>
+<p class="w-lead">The web app works now on any phone or computer. There is nothing to download.</p>
+<div class="row" style="gap:12px"><a class="btn" href="/app/">Open the farmer app</a><a class="btn ghost" href="/dairy/">Open the dairy app</a></div>
+<h2>Put the web app on your Home Screen</h2>
+<div class="w-two txt" style="max-width:none">
+<div><h3>Android phone</h3><ol><li>Open the web app in Chrome.</li><li>Tap the three dots at the top right.</li><li>Tap "Add to Home screen", then "Install".</li></ol></div>
+<div><h3>iPhone or iPad</h3><ol><li>Open the web app in Safari.</li><li>Tap the Share button.</li><li>Tap "Add to Home Screen", then "Add".</li></ol></div>
+<div><h3>Computer</h3><ol><li>Open the web app in Chrome or Edge.</li><li>Click the install button at the right of the address bar.</li></ol></div>
+<div><h3>Good to know</h3><p>The app keeps a copy of the last data it loaded, so you can read it without internet. Pairing a probe by Bluetooth needs Chrome on Android, Windows or Mac.</p></div></div>
+<h2>Apps to download</h2>
+<table class="w-tbl"><tbody id="dl"></tbody></table>
+</div></main>
+<footer class="w-foot" id="foot"></footer>
+<script type="module" src="/support/site.js"></script>
+<script type="module">
+import { icon } from "/assets/icons.js";
+const P = [["android", "smartphone", "FeedGuard for Android", "Download the APK"], ["ios", "smartphone", "FeedGuard for iPhone", "Open"], ["desktop", "monitor", "FeedGuard for Windows", "Download the installer"], ["mac", "laptop", "FeedGuard for Mac", "Download the app"], ["dairy_android", "users", "FeedGuard Dairy for Android", "Download the APK"], ["dairy_ios", "users", "FeedGuard Dairy for iPhone", "Open"]];
+const dl = document.getElementById("dl");
+dl.innerHTML = P.map(([k, ic, n]) => `<tr><th>${icon(ic, 22)} <span>${n}</span></th><td id="${k}"><span class="spin"></span></td></tr>`).join("");
+P.forEach(async ([k, , , go]) => {
+  const c = document.getElementById(k);
+  try {
+    const r = await fetch("/api/app/latest?platform=" + k); if (!r.ok) throw 0; const j = await r.json();
+    if (!/^(https:\/\/|\/(?!\/))/.test(j.url)) { c.textContent = "Not published yet"; return; }
+    c.innerHTML = `<a class="btn"></a> <span class="muted" data-no-tr></span>${j.sha256 ? `<div class="tiny muted" style="margin-top:8px;overflow-wrap:anywhere"><span>SHA-256 check:</span> <span class="mono"></span></div>` : ""}`;
+    c.querySelector("a").textContent = go; c.querySelector("a").href = j.url; c.querySelector("[data-no-tr]").textContent = j.latest; if (j.sha256) c.querySelector(".mono").textContent = j.sha256;
+  } catch { c.textContent = "Could not check. Try again when you have internet."; }
+});
+</script>
+</body></html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" class="fgw">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feed-safety log | FeedGuard</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="/favicon.png">
+<script src="/assets/theme.js"></script>
+<script src="/assets/i18n.js"></script>
+<link rel="stylesheet" href="/assets/fg.css">
+</head>
+<body><div class="d-app log">
+<header class="d-top"><a class="brand" href="/" style="flex:1"><img class="wide" src="/assets/logo-wide.png" alt="FeedGuard" width="159" height="44"></a><button data-lang-picker type="button" class="no-print"></button></header>
+<main id="view"><p><span class="spin"></span></p></main></div>
+<script type="module">
+import { icon, stateChip } from "/assets/icons.js";
+import { esc, U, when, stateBox, facts, days, timeline, NOTE } from "/log/logview.js";
+const v = document.getElementById("view"), k = new URLSearchParams(location.search).get("k") || "";
+const fail = (h, p) => { v.innerHTML = `<h1 style="font-size:32px;font-weight:800;margin-top:32px">${h}</h1><p style="font-size:19px">${p}</p>`; };
+const invalid = () => fail("This link is not valid", "Part of the address may be missing. Ask the farmer to send the link again.");
+async function load() {
+  if (!/^[0-9a-f]{20}\.\d{10}\.[0-9a-f]{32}$/.test(k)) return invalid();
+  let r, j; try { r = await fetch("/api/log/" + k); j = await r.json(); } catch { fail("The log did not open", "Check your internet and try again."); return again(); }
+  if (j.expired) return fail("This link has expired", "Log links work for a limited time. Ask the farmer for a new one.");
+  if (j.revoked) return fail("This link was turned off", "The farmer has stopped sharing this log. Ask them for a new link.");
+  if (r.status === 404) return invalid();
+  if (!r.ok) { fail("The log did not open", "Too many people are asking right now, or the server has a problem. Wait a little and try again."); return again(); }
+  const L = j.log;
+  v.innerHTML = `<h1 style="font-size:34px;font-weight:850;margin:16px 0 4px">Feed-safety log</h1>
+    <dl class="d-facts"><div><dt>Farm</dt><dd>${U(L.farm || "–")}</dd></div>${L.village ? `<div><dt>Village</dt><dd>${U(L.village)}</dd></div>` : ""}<div><dt>Made</dt><dd>${U(when(L.generated / 1000))}</dd></div><div><dt>Time covered</dt><dd>Last ${+L.days} days</dd></div></dl>
+    <div class="d-acts no-print" style="margin:20px 0"><a class="btn" href="/api/log/${k}?format=pdf" target="_blank" rel="noopener">${icon("file-down", 20)}<span>Open PDF</span></a><a class="btn ghost" href="/api/log/${k}?format=csv" download>${icon("file-down", 20)}<span>Spreadsheet (CSV)</span></a><button class="btn ghost" id="pr" type="button">Print this page</button></div>${NOTE}
+    ${L.sacks.length > 1 ? `<h2>Sacks in this log</h2><div class="d-list">${L.sacks.map(s => `<a class="d-item c${s.state ?? "n"}" href="#s-${esc(s.id)}"><span class="grow"><span class="nm" data-no-tr style="display:block">${esc(s.name)}</span>${stateChip(s.state)}</span></a>`).join("")}</div>` : ""}
+    ${L.sacks.map(s => `<section class="d-sack" id="s-${esc(s.id)}"><h2 data-no-tr style="font-size:28px;margin-top:48px">${esc(s.name)}</h2>${stateBox(s)}${facts(s)}<h2>Day by day</h2>${days(s)}<h2>What happened</h2>${timeline(s)}</section>`).join("") || `<p>There are no sacks in this log yet.</p>`}`;
+  document.getElementById("pr").onclick = () => print();
+}
+function again() { const b = document.createElement("button"); b.className = "btn"; b.textContent = "Try again"; b.onclick = load; v.append(b); }
+load();
+</script>
+</body></html>

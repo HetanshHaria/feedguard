@@ -51,6 +51,8 @@ async function load(path) {
   try { const j = await api(path); savePage(path, j); return j; }
   catch (e) { const c = e.offline && store.get(saveKey(path)); if (!c) throw e; return { ...c.j, saved: c.t }; }
 }
+/* The phone app must take itself off the alert list while the session still works. */
+const nativeSignout = () => !NATIVE ? null : new Promise(done => { window.__fgSignedOut = done; post({ type: "signout" }); setTimeout(done, 3000); });
 function forget() { session = me = null; unread = 0; store.del("session"); store.del("me"); clearSaved(); post({ type: "signout" }); }
 function setMe(a) { me = a; store.set("me", a); }
 
@@ -208,7 +210,7 @@ const views = {
 
   map: { tab: "map", load: () => load("/map"), html: d => head("Village map", "Where feed turned damp") +
     `<section class="card" style="margin-bottom:14px">${tickBox("Add my farm to the map", `data-c="optin" ${d.opted_in ? "checked" : ""}`, `Only the number of green, amber and red sacks is shown, added up with other farms. A village appears only when at least ${d.min_farms} farms take part. Your name, farm and exact place are never shown.`)}
-      <form id="vilF" class="two" style="margin-top:8px"><div>${field("Village", "village", `value="${esc(d.village)}" maxlength="60" autocomplete="address-level3"`)}</div><div class="field"><label>Place on the map<span class="hint">${me?.geo ? "Saved, rounded to about 1 km." : "Optional. Rounded to about 1 km."}</span></label><div class="btns">${btn("geo", "map-pin", "Use my location", "ghost")}${me?.geo ? btn("geoOff", "x", "Remove", "ghost") : ""}</div></div></form>${btn("saveVillage", "check", "Save village")}</section>
+      <form id="vilF" class="two" style="margin-top:8px"><div>${field("Village", "village", `value="${esc(d.village)}" maxlength="60" autocomplete="address-level3"`)}</div><div class="field"><label>Place on the map<span class="hint">${me?.geo ? "Saved, rounded to about 1 km." : "Optional. Rounded to about 1 km."}</span></label><div class="btns">${NATIVE ? "" : btn("geo", "map-pin", "Use my location", "ghost")}${me?.geo ? btn("geoOff", "x", "Remove", "ghost") : ""}</div></div></form>${btn("saveVillage", "check", "Save village")}</section>
       <div class="map" id="map"></div><div class="cols" style="margin-top:14px"><section class="card o1"><h2>Villages</h2>${areas(d.areas, d.min_farms)}</section><section class="card o2"><h2>Feed suppliers</h2>${areas(d.suppliers, d.min_farms)}<p class="muted" style="margin:12px 0 0">A count is not proof against a supplier. Storage on the farm also makes feed damp.</p></section></div>`,
     after: d => { if (!window.L || !$("#map")) return; const m = L.map("map", { scrollWheelZoom: false }).setView([22.5, 72.5], 6);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 13, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
@@ -221,7 +223,7 @@ const views = {
       <section class="card o2"><h2>Language</h2><select data-lang-picker aria-label="Language"></select></section></div>
       <div><section class="card o3"><h2>Alerts</h2>${tickBox("Alerts on my phone", `data-c="push" ${s.push === false ? "" : "checked"}`, a.phones ? "" : "Needs the FeedGuard phone app.")}${tickBox("Alerts by email", `data-c="alert_email" ${s.alert_email === false ? "" : "checked"}`)}${tickBox("Quiet hours", `data-c="quiet" ${q.on ? "checked" : ""}`, "Amber alerts wait until morning. Red alerts always come.")}
         <div class="two"><div class="field"><label>From<input type="time" id="qf" data-c="quiet" value="${q.from || "22:00"}"></label></div><div class="field"><label>To<input type="time" id="qt" data-c="quiet" value="${q.to || "06:00"}"></label></div></div></section>
-      <section class="card o4"><h2>Kit and account</h2><p>${d.slots ? `Your kit is on. It allows ${d.slots} probes.` : "No kit turned on yet."}</p><div class="btns">${btn("kit", "key", "Enter kit code", "ghost")}</div><p style="margin:16px 0 6px">Screen colours</p><button class="btn ghost" data-theme-toggle data-theme-label type="button"></button><p class="link-t" style="margin:16px 0 10px">${U(a.email)}</p><div class="btns">${btn("signout", "logout", "Sign out")}${btn("others", "smartphone", "Sign out other devices", "ghost")}</div><p class="muted" style="margin:14px 0 0">Version <span data-no-tr>${esc(RUNNING)}</span></p></section></div></div>`; } },
+      <section class="card o4"><h2>Kit and account</h2><p>${d.slots ? `Your kit is on. It allows ${d.slots} probes.` : "No kit turned on yet."}</p><div class="btns">${btn("kit", "key", "Enter kit code", "ghost")}</div><p style="margin:16px 0 6px">Screen colours</p><button class="btn ghost" data-theme-toggle data-theme-label type="button"></button><p class="link-t" style="margin:16px 0 10px">${U(a.email)}</p><div class="btns">${btn("signout", "logout", "Sign out")}${btn("others", "smartphone", "Sign out other devices", "ghost")}</div><p style="margin:18px 0 6px">Delete my account and everything in it</p><div class="btns">${btn("wipe", "trash", "Delete account", "danger")}</div><p class="muted" style="margin:14px 0 0">Version <span data-no-tr>${esc(RUNNING)}</span></p></section></div></div>`; } },
 
   help: { tab: "help", load: async () => ({}), html: () => head("Help") + `<div class="cols"><div><section class="card o1"><h2>How to set up a probe</h2><video controls preload="none" playsinline poster="/media/feedguard-setup.jpg" src="/media/feedguard-setup.mp4"></video><div class="btns" style="margin-top:14px">${btn("walk", "play", "Show me the 5 steps")}<a class="btn ghost" href="/app/sim/">${icon("play", 22)}<span>Open the simulator</span></a></div></section>
       <section class="card o2"><h2>What the lights mean</h2>${[1, 2, 3, 0].map(s => `<div class="rowl"><div class="grow">${stateChip(s)}<div>${STATE_ADVICE[s]}</div></div></div>`).join("")}</section></div><div><section class="o3"><h2>Questions</h2>${FAQ.map(([q, a]) => `<details class="card"><summary>${q}</summary><p>${a}</p></details>`).join("")}<p style="margin-top:14px"><a class="btn ghost" href="/support/">${icon("mail", 22)}<span>Ask for help</span></a></p></section></div></div>` },
@@ -325,7 +327,11 @@ const acts = {
   geo: () => new Promise((res, rej) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(async p => { try { setMe((await api("/me", { geo: [+p.coords.latitude.toFixed(2), +p.coords.longitude.toFixed(2)] })).account); toast("Saved"); res(render(true)); } catch (e) { rej(e); } }, () => rej(new Error("The phone did not give its location. Allow it and try again.")), { timeout: 15000 }) : rej(new Error("The phone did not give its location. Allow it and try again."))),
   geoOff: async () => { setMe((await api("/me", { geo: null })).account); return render(true); },
   saveMe: async () => { setMe((await api("/me", Object.fromEntries(new FormData($("#meF"))))).account); toast("Saved"); },
-  signout: async () => { await api("/signout", {}).catch(() => {}); forget(); location.hash = "#/"; render(); },
+  wipe: async () => {
+    if (!confirm("Delete your account, sacks, probes, logs and alerts? This cannot be undone.") || !confirm("Are you sure? Everything will be gone.")) return;
+    await nativeSignout(); await api("/me/delete", { confirm: "DELETE" }); forget(); location.hash = "#/"; render(); toast("Your account is deleted");
+  },
+  signout: async () => { await nativeSignout(); await api("/signout", {}).catch(() => {}); forget(); location.hash = "#/"; render(); },
   others: async () => { const r = await api("/sessions/signout-others", {}); toast(`${r.signed_out} signed out`); },
   walk: () => NATIVE ? post({ type: "walkthrough" }) : walkthrough(),
   retry: () => render(), update: () => DESKTOP ? DESKTOP.installUpdate(latest) : NATIVE ? post({ type: "update", info: latest }) : location.reload()

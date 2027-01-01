@@ -29,7 +29,7 @@ account = `{email,name,org,role,phone,village,geo,map_opt_in,settings:{alert_ema
 
 ## Farmer API (session)
 - `GET /home` → `{sacks:[sack], devices:[device], unread, updated}`; sacks are open ones, already in "use first" order.
-- `GET /me` → `{account, slots, paired, notice, org}`; `POST /me {name,org,phone,village,geo:[lat,lon]|null,map_opt_in,settings}`; `POST /push {token, platform, remove?}`; `POST /signout`; `POST /sessions/signout-others`.
+- `GET /me` → `{account, slots, paired, notice, org}`; `POST /me {name,org,phone,village,geo:[lat,lon]|null,map_opt_in,settings}`; `POST /push {token, platform, remove?}`; `POST /signout`; `POST /me/delete {confirm:"DELETE"}`; `POST /sessions/signout-others`.
 - `POST /kit/activate {code}` → `{slots}`.
 - `GET /sacks?status=open|used|discarded|all`; `POST /sacks {name,feed,supplier,batch,bought,opened,place,kg,farm,village,device?}`; feeds: pellets, cottonseed_cake, maize, groundnut_cake, mixed, chaff, other. Dates are `YYYY-MM-DD`.
 - `GET /sacks/:id?days=7` → `{sack, rows, baseline:{slots:[8 × ppm, one per 3 UTC hours], amber, red}|null, limits, timeline:[newest first], share_text}`. Amber line = baseline + `amber`, red = baseline + `red`. `share_text` is the WhatsApp text (empty unless amber or red).

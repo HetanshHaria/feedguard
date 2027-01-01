@@ -98,5 +98,6 @@ await call("/admin/admins", { email: "second@test.in" }, adm); await call("/admi
 ok(!JSON.stringify(await call("/health")).includes("@") , "health shows no addresses"); const st = await call("/admin/status", null, adm); ok(st.code && st.sacks > 3, "status: server code " + st.code);
 // --- rate limits
 let last; for (let i = 0; i < 5; i++) last = await call("/auth/request", { email: "spam@test.in" }); ok(last.status_ === 429, "sign-in codes limited"); for (let i = 0; i < 11; i++) last = await call("/dairy/join", { code: "ZZZZZZ" }, d2); ok(last.status_ === 429, "share-code guessing limited");
+ok((await call("/me/delete", {}, f2)).status_ === 400 && (await call("/me/delete", { confirm: "DELETE" }, f2)).ok && (await call("/me", null, f2)).status_ === 401 && !(await call("/admin/users", null, adm)).users.some(u => u.email === "f2@test.in") && !(await call("/admin/devices", null, adm)).devices.some(d => d.id === "ab0000000002"), "a person can delete their account and data");
 await call("/admin/users/revoke", { email: "farmer@test.in" }, adm); ok((await call("/me", null, s)).signin, "suspended user is signed out");
 console.log(`${n - bad}/${n} checks passed`); process.exit(bad ? 1 : 0);
