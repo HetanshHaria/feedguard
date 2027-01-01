@@ -4,7 +4,7 @@
 # ARDUINO_CLI, ARDUINO_SKETCHBOOK: where they are, if not the defaults.
 set -e; cd "$(dirname "$0")/.."
 CLI=${ARDUINO_CLI:-arduino-cli}; export ARDUINO_DIRECTORIES_USER=${ARDUINO_SKETCHBOOK:-$HOME/Arduino}
-V=$(grep -oP 'FW_VERSION "\K[^"]+' firmware/FeedGuard/FeedGuard.ino); OUT=firmware/build
+V=$(grep -oP '^#define FW_VERSION "\K[^"]+' firmware/FeedGuard/FeedGuard.ino); OUT=firmware/build
 $CLI compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc,PartitionScheme=min_spiffs --warnings default ${CTAGS:+--build-property runtime.tools.ctags.path=$CTAGS} --output-dir $OUT firmware/FeedGuard "$@"
 mkdir -p site/firmware; N=FeedGuard.ino
 cp $OUT/$N.bin site/firmware/feedguard-$V.bin; cp $OUT/$N.bootloader.bin site/firmware/bootloader-$V.bin; cp $OUT/$N.partitions.bin site/firmware/partitions-$V.bin; cp $OUT/$N.merged.bin site/firmware/feedguard-$V-merged.bin

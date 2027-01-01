@@ -1,0 +1,41 @@
+{
+ "note": "Firmware shipped with the website. Builds uploaded in the admin portal take priority when newer.",
+ "releases": [
+  {
+   "version": "1.0.0",
+   "model": "fg-c3",
+   "channel": "stable",
+   "size": 1514560,
+   "sha256": "049092d01368ef9a337d7b7cca010ae1e07387e69958fa55bcc1f1593613d16d",
+   "file": "/firmware/feedguard-1.0.0.bin",
+   "published": 1798821265635,
+   "notes": "First FeedGuard firmware."
+  }
+ ],
+ "usb_flash": {
+  "version": "1.0.0",
+  "chip": "ESP32-C3",
+  "parts": [
+   {
+    "offset": 0,
+    "file": "/firmware/bootloader-1.0.0.bin",
+    "sha256": "940895d431d0fd42ab994ef374d8dc9176157be58a77470dd474c722f864b8a6"
+   },
+   {
+    "offset": 32768,
+    "file": "/firmware/partitions-1.0.0.bin",
+    "sha256": "0a8b5720e7b77ff11f1462458c3a509dee79224e5279898f26d6a2e3ae0517b7"
+   },
+   {
+    "offset": 57344,
+    "file": "/firmware/boot_app0.bin",
+    "sha256": "f94c5d786a7a8fab06ac5d10e33bf37711a6697636dc037559ea19cc410a17f0"
+   },
+   {
+    "offset": 65536,
+    "file": "/firmware/feedguard-1.0.0.bin",
+    "sha256": "049092d01368ef9a337d7b7cca010ae1e07387e69958fa55bcc1f1593613d16d"
+   }
+  ]
+ }
+}
