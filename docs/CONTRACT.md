@@ -1,7 +1,7 @@
 # FeedGuard 1.0: shared contract for all apps
 
 Live site and API: https://feedguard-khetlabs.netlify.app (API under `/api`). Server: `netlify/functions-src/core.mjs`.
-Brand: amber `#F57F17` (fills, big shapes), `#A84C00` for amber text and buttons with white text, light `#FFF8E1`, ink `#241C0E`. Font Inter / Segoe UI.
+Brand (from the logo, `brand/feedguard-logo.png`): navy `#182D42` for buttons and links, deep green `#135235` for brand areas, amber `#E19319` for small accents, paper `#F7F8F4`. Font Inter / Segoe UI.
 States are never colour alone: always colour + icon + word.
 
 | state | word | colour | icon | advice |

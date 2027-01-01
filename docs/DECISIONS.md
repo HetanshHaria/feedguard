@@ -3,8 +3,8 @@
 ## Changes from the brief
 | Brief | What was done | Why |
 |---|---|---|
-| Rishabh is owner of everything and of the admin portal | **The person running this (GitHub HetanshHaria) is the main owner; Rishabh is second, as an admin** | Told so by the person running this, 1 Jan 2027 |
-| Reuse Rishabh's Brevo account | A new FeedGuard Google account with its own Brevo account | Same |
+| The project partner is owner of everything and of the admin portal | **The owner of this repository is the main owner; the partner is second, as an admin** | Told so by the person running this, 1 Jan 2027 |
+| Reuse the partner's Brevo account | A new FeedGuard Google account with its own Brevo account | Same |
 | SCD40 in single-shot mode | Firmware supports both, and **the SCD41 is recommended** | Sensirion's library says single shot and power-down exist only on the SCD41/SCD43. The SCD40 is run in normal mode for three readings and then left idle, which costs about 40% of the battery life |
 | The button can be the BOOT button | **Add a button on GPIO3 to GND.** BOOT does the same things, but only while the probe is awake | On the ESP32-C3 only GPIO0–5 can end a deep sleep; BOOT is GPIO9 |
 | BerryTwin's owner sign-in works only in downloaded apps | The FeedGuard web app is the real app in any browser | The brief asks for an installable web app |
@@ -38,3 +38,6 @@ All limits are **starting guesses** until a damp sack is tested against a dry on
 
 ## Web address
 `feedguard.netlify.app` belongs to another company's product, also called FeedGuard (a Google Shopping tool). We use **`feedguard-khetlabs.netlify.app`**. Create the Netlify project with the name `feedguard-khetlabs` exactly: the firmware, apps and server all point there. Before selling anything, check the name "FeedGuard" for trademarks.
+
+## Logo and colours
+The logo was made by the owner with Gemini (`brand/feedguard-logo.png`); `tools/brand.py` cuts every icon from it. The brief's amber `#F57F17` was replaced by the logo's colours: navy for buttons, deep green for brand areas, amber for accents. Buttons are navy, not green, so they are never mistaken for the "Fine" state.

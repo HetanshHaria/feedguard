@@ -1,5 +1,5 @@
 # Publishes the website (site/) AND the server code (site/server/) to GitHub Pages on every push.
-# feedguard.netlify.app serves the website through proxy rules in netlify.toml, and the Netlify
+# feedguard-khetlabs.netlify.app serves the website through proxy rules in netlify.toml, and the Netlify
 # function is a small loader that runs the newest server code from site/server/, so neither
 # website nor server changes need a Netlify deploy (which costs credits). Only the loader
 # itself (netlify/functions-src/api.mjs) and netlify.toml ever need one.

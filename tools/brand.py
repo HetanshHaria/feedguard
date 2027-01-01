@@ -1,16 +1,24 @@
-"""Makes every logo size from site/assets/logo.svg (needs playwright + Chrome and Pillow)."""
-import os; from playwright.sync_api import sync_playwright; from PIL import Image
-R=os.path.join(os.path.dirname(__file__),'..'); svg=open(R+'/site/assets/logo.svg').read()
-def shot(pg,html,w,h,out,clear=True): pg.set_viewport_size({'width':w,'height':h}); pg.set_content(f'<style>*{{margin:0}}body{{width:{w}px;height:{h}px;overflow:hidden}}svg{{display:block}}</style>{html}'); pg.screenshot(path=out,omit_background=clear)
-with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'),args=['--no-sandbox']); pg=b.new_page(); A=R+'/site/assets/'
-    shot(pg,svg.replace('<svg','<svg width="1024" height="1024"',1),1024,1024,A+'logo-1024.png')
-    sq=svg.replace('rx="112"','rx="0"',1)
-    shot(pg,sq.replace('<svg','<svg width="1024" height="1024"',1),1024,1024,A+'icon-square-1024.png',False)
-    fg=svg.replace('<rect width="512" height="512" rx="112" fill="#F57F17"/>','',1).replace('viewBox="0 0 512 512"','viewBox="-128 -128 768 768"',1)
-    shot(pg,fg.replace('<svg','<svg width="1024" height="1024"',1),1024,1024,A+'icon-foreground-1024.png')
-    mark=svg.replace('<svg','<svg width="54" height="54"',1)
-    shot(pg,f'<div style="display:flex;align-items:center;gap:10px;height:54px;font:700 27px Segoe UI,Arial;color:#241C0E;background:#fff">{mark}FeedGuard</div>',200,54,A+'email-logo.png',False); b.close()
-im=Image.open(A+'logo-1024.png'); sq=Image.open(A+'icon-square-1024.png')
-im.resize((64,64),3).save(R+'/site/favicon.png'); sq.resize((180,180),3).save(A+'app-icon-180.png')
-for n in (192,512): im.resize((n,n),3).save(A+f'app-icon-{n}.png'); sq.resize((n,n),3).save(A+f'app-icon-maskable-{n}.png')
+"""Makes every logo and icon size from brand/feedguard-logo.png (the full logo). Needs Pillow.
+The symbol is cut out of the picture; the paper-coloured background becomes transparent or white."""
+import base64, io, os
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); A = R + "/site/assets/"
+src = Image.open(R + "/brand/feedguard-logo.png").convert("RGB"); k = src.width / 1932
+def cut(x0, y0, x1, y1):
+    """Crop, and make the outside background transparent (the white inside the symbol stays)."""
+    im = src.crop([round(v * k) for v in (x0, y0, x1, y1)]); bg = im.getpixel((2, 2)); w, h = im.size
+    near = ImageChops.difference(im, Image.new("RGB", im.size, bg)).convert("L").point(lambda v: 0 if v < 14 else 255)
+    for p in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]: ImageDraw.floodfill(near, p, 128)
+    a = near.point(lambda v: 0 if v == 128 else 255).filter(ImageFilter.GaussianBlur(.8)); out = im.convert("RGBA"); out.putalpha(a); return out.crop(out.getbbox())
+def on(im, size, part, bg=None):
+    c = Image.new("RGBA", (size, size), bg or (0, 0, 0, 0)); s = size * part / max(im.size); m = im.resize((round(im.width * s), round(im.height * s)), 3)
+    c.alpha_composite(m, ((size - m.width) // 2, (size - m.height) // 2)); return c
+WHITE = (255, 255, 255, 255); mark, word = cut(585, 365, 1348, 1242), cut(325, 1295, 1610, 1485)
+on(mark, 1024, .98).save(A + "logo-1024.png"); on(mark, 1024, .86, WHITE).convert("RGB").save(A + "icon-square-1024.png"); on(mark, 1024, .58).save(A + "icon-foreground-1024.png")
+b = io.BytesIO(); on(mark, 320, 1).save(b, "PNG", optimize=True)
+open(A + "logo.svg", "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 352 352"><rect x="-16" y="-16" width="352" height="352" rx="64" fill="#fff"/><image width="320" height="320" href="data:image/png;base64,{base64.b64encode(b.getvalue()).decode()}"/></svg>')
+on(mark, 64, 1).save(R + "/site/favicon.png"); on(mark, 180, .88, WHITE).convert("RGB").save(A + "app-icon-180.png")
+for n in (192, 512): on(mark, n, .9, WHITE).save(A + f"app-icon-{n}.png"); on(mark, n, .74, WHITE).save(A + f"app-icon-maskable-{n}.png")
+full = Image.new("RGBA", (1400, 400)); m = mark.resize((round(mark.width * 380 / mark.height), 380), 3); full.alpha_composite(m, (0, 10)); w = word.resize((1000, round(word.height * 1000 / word.width)), 3)
+full.alpha_composite(w, (m.width + 36, (400 - w.height) // 2)); full = full.crop(full.getbbox()); full.resize((round(full.width * 200 / full.height), 200), 3).save(A + "logo-wide.png")
+e = Image.new("RGB", (400, 108), "white"); s = full.resize((round(full.width * 100 / full.height), 100), 3); s.thumbnail((396, 100)); e.paste(s, (0, (108 - s.height) // 2), s); e.save(A + "email-logo.png")
