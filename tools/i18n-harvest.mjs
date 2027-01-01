@@ -15,10 +15,10 @@ const HOST = process.env.BT_HOST || "http://localhost:8888";
 const B = HOST + "/api";
 const OUT = path.join(ROOT, "site/assets/i18n/en.json");
 const MARK = "Zq";                      // every piece of test data carries this, so it can be dropped
-const mail = () => JSON.parse(fs.readFileSync("/tmp/bt-mail.json"));
+const mail = () => JSON.parse(fs.readFileSync("/tmp/fg-mail.json"));
 const lastCode = to => { const m = mail().filter(x => !to || JSON.stringify(x.to || "").includes(to)).at(-1); return m && (m.subject.match(/\d{6}/) || [])[0]; };
 async function call(p, body, tok, extra = {}) {
-  const r = await fetch(B + p, { method: body ? "POST" : "GET", headers: { "content-type": "application/json", "x-bt-client": "desktop/harvest", ...(tok ? { authorization: "Bearer " + tok } : {}), ...extra }, body: body ? JSON.stringify(body) : undefined });
+  const r = await fetch(B + p, { method: body ? "POST" : "GET", headers: { "content-type": "application/json", "x-fg-client": "desktop/harvest", ...(tok ? { authorization: "Bearer " + tok } : {}), ...extra }, body: body ? JSON.stringify(body) : undefined });
   return r.json().catch(() => ({}));
 }
 const log = (...a) => console.log(...a);
@@ -40,7 +40,7 @@ async function setup() {
   for (let i = 0; i < 2; i++) await call("/devices/pair", { device_id: ids[i], token: toks[i], name: MARK + "berry " + i, fw: "2.0.0" }, s);
   const now = Math.floor(Date.now() / 1000);
   const rows = []; for (let i = 0; i <= 60; i++) rows.push([now - 3600 + i * 60, i === 20 ? 6.8 : i === 40 ? 3.1 : 0.3, 6 + (i > 50 ? 6 : 0), i === 30 ? 75 : 10, 90, i === 10 ? 4 : i === 25 ? 8 : 0]);
-  await call("/ingest", { fw: "2.0.0", hw: "bt-c3", bat: 90, rows }, toks[0], { "x-device-id": ids[0] });
+  await call("/ingest", { fw: "2.0.0", hw: "fg-c3", bat: 90, rows }, toks[0], { "x-device-id": ids[0] });
   // an ended trip with a report
   const t1 = (await call("/trips", { name: MARK + "trip done", from: MARK + "from", to: MARK + "to", crop: MARK + "crop", devices: ids, labels: { [ids[0]]: MARK + "top" }, start: (now - 3600) * 1000 }, s)).trip;
   const pts = []; for (let i = 0; i <= 60; i++) pts.push([now - 3600 + i * 60, 23 + i * 0.002, 72.5 + i * 0.003, 40, 8]);
@@ -64,9 +64,9 @@ async function setup() {
 /* ---------------- browser ---------------- */
 const seen = new Set();
 async function harvest(page) {
-  try { const a = await page.evaluate(() => (window.btI18n ? window.btI18n.seen() : [])); a.forEach(x => seen.add(x)); } catch {}
+  try { const a = await page.evaluate(() => (window.fgI18n ? window.fgI18n.seen() : [])); a.forEach(x => seen.add(x)); } catch {}
 }
-const COLLECT = () => { window.__btI18nCollect = true; try { localStorage.setItem("bt-lang", "en"); } catch {} };
+const COLLECT = () => { window.__fgI18nCollect = true; try { localStorage.setItem("fg-lang", "en"); } catch {} };
 async function settle(page, ms = 900) { await page.waitForTimeout(ms); try { await page.waitForFunction(() => !document.querySelector("#view .spin, #root > .auth-wrap > .spin"), null, { timeout: 4000 }); } catch {} await page.waitForTimeout(250); }
 async function clickAll(page, sel, ms = 400) { for (const h of await page.$$(sel)) { try { await h.click({ timeout: 1500 }); await page.waitForTimeout(ms); await harvest(page); } catch {} } }
 async function closeModals(page) { await page.evaluate(() => document.querySelectorAll(".modal-bg").forEach(m => m.remove())); }
@@ -89,10 +89,10 @@ async function ownerApp(br, d) {
     if (r === "#/help") { await p.click("#walk").catch(() => {}); await p.waitForTimeout(300); await walkSteps(p, "#wnext"); await closeModals(p); }
   }
   await c1.close();
-  // 2. the real app inside the desktop/phone apps (stub window.btDesktop), signed in
+  // 2. the real app inside the desktop/phone apps (stub window.fgDesktop), signed in
   const c2 = await br.newContext({ viewport: { width: 1280, height: 900 } });
   await c2.addInitScript(COLLECT);
-  await c2.addInitScript(([tok]) => { if (tok) localStorage.setItem("bt.session", JSON.stringify(tok)); localStorage.setItem("bt.walked", "true"); window.btDesktop = { platform: "desktop", version: "2.1.1", apiBase: "", installUpdate() {}, setTheme() {} }; }, [d.s]);
+  await c2.addInitScript(([tok]) => { if (tok) localStorage.setItem("bt.session", JSON.stringify(tok)); localStorage.setItem("bt.walked", "true"); window.fgDesktop = { platform: "desktop", version: "2.1.1", apiBase: "", installUpdate() {}, setTheme() {} }; }, [d.s]);
   const q = await c2.newPage(); q.on("dialog", x => x.dismiss());
   const R = ["#/", "#/welcome", "#/berries", "#/berry/" + d.ids[0], "#/trips", "#/trips/new", "#/trip/" + d.t2, "#/trip/" + d.t1, "#/alerts", "#/account", "#/flash", "#/help"];
   for (const r of R) {
@@ -110,7 +110,7 @@ async function ownerApp(br, d) {
   // 3. sign-in screens, the gate, the shared report and the iPhone pages
   const c3 = await br.newContext({ viewport: { width: 1100, height: 900 } });
   await c3.addInitScript(COLLECT);
-  await c3.addInitScript(() => { window.btDesktop = { platform: "desktop", version: "2.1.1", apiBase: "", setTheme() {} }; });
+  await c3.addInitScript(() => { window.fgDesktop = { platform: "desktop", version: "2.1.1", apiBase: "", setTheme() {} }; });
   const r3 = await c3.newPage();
   await r3.goto(HOST + "/application/"); await settle(r3); await harvest(r3);
   await r3.fill("#em", `zq-new-${Date.now()}@test.in`); await r3.click("#f1 button"); await r3.waitForTimeout(1200); await harvest(r3);
@@ -124,7 +124,7 @@ async function ownerApp(br, d) {
     const tEmpty = (await call("/trips", { name: MARK + "trip empty" }, s2)).trip;
     const c6 = await br.newContext({ viewport: { width: 1280, height: 900 } });
     await c6.addInitScript(COLLECT);
-    await c6.addInitScript(([tok]) => { localStorage.setItem("bt.session", JSON.stringify(tok)); localStorage.setItem("bt.walked", "true"); window.btDesktop = { platform: "desktop", version: "2.1.1", apiBase: "", setTheme() {} }; }, [s2]);
+    await c6.addInitScript(([tok]) => { localStorage.setItem("bt.session", JSON.stringify(tok)); localStorage.setItem("bt.walked", "true"); window.fgDesktop = { platform: "desktop", version: "2.1.1", apiBase: "", setTheme() {} }; }, [s2]);
     const r6 = await c6.newPage(); r6.on("dialog", x => x.dismiss());
     for (const r of ["#/", "#/berries", "#/trips", "#/alerts", "#/account", "#/trips/new", "#/trip/" + (tEmpty && tEmpty.id)]) { await r6.goto(HOST + "/application/" + r); await settle(r6, 1600); await harvest(r6); }
     if (tEmpty) { await call(`/trips/${tEmpty.id}/end`, {}, s2); await r6.goto(HOST + "/application/#/trips"); await r6.goto(HOST + "/application/#/trip/" + tEmpty.id); await settle(r6, 1600); await harvest(r6); }
@@ -161,7 +161,7 @@ async function adminPortal(br, d) {
 async function desktopShell(br) {
   const c = await br.newContext({ viewport: { width: 1360, height: 900 } });
   await c.addInitScript(COLLECT);
-  await c.addInitScript(() => { window.btDesktop = { platform: "desktop", version: "2.1.1", apiBase: "https://berrytwin.netlify.app", setTheme() {}, checkUpdate() {} }; });
+  await c.addInitScript(() => { window.fgDesktop = { platform: "desktop", version: "2.1.1", apiBase: "https://feedguard.netlify.app", setTheme() {}, checkUpdate() {} }; });
   const p = await c.newPage(); p.on("dialog", x => x.dismiss());
   const url = "file://" + path.join(ROOT, "desktop/ui/shell.html");
   await p.goto(url); await p.waitForTimeout(1200);
@@ -261,8 +261,8 @@ function keep(k) {
   if (/^[a-z_]+=/.test(k) || /^[a-z]+_[a-z_]+$/.test(k)) return false;          // config dumps, snake_case
   const words = k.replace(/\{[nx]\d*\}|<\/?\d+\/?>/g, " ").split(/[^\p{L}]+/u).filter(Boolean);
   if (!words.length || words.every(w => MONTHS.test(w))) return false;            // dates and times
-  if (/^(BerryTwin|Wi-Fi|Bluetooth|GPS|OTA|CSV|APK|USB|BLE|API|JSON|SHA-256|ESP32|Electron|Windows|macOS|Android|iPhone|Mac|Linux|WhatsApp|Brevo|Netlify|desktop|web|linux|darwin|ios|android|mac|win32|x64|arm64|ok|OK|ON|OFF)$/.test(k)) return false;
-  if (/^BerryTwin-[\w{}-]+$/.test(k) || /^(BT|v)[\-{]/.test(k)) return false;
+  if (/^(FeedGuard|Wi-Fi|Bluetooth|GPS|OTA|CSV|APK|USB|BLE|API|JSON|SHA-256|ESP32|Electron|Windows|macOS|Android|iPhone|Mac|Linux|WhatsApp|Brevo|Netlify|desktop|web|linux|darwin|ios|android|mac|win32|x64|arm64|ok|OK|ON|OFF)$/.test(k)) return false;
+  if (/^FeedGuard-[\w{}-]+$/.test(k) || /^(BT|v)[\-{]/.test(k)) return false;
   if (/^[A-Z0-9-]{6,}$/.test(k) || /^TMYBV/.test(k)) return false;      // codes, board ids                                   // codes
   if (k.length > 600 || k.replace(/\s/g, "").length < 2) return false;
   return true;
@@ -273,7 +273,7 @@ const d = await setup();
 log("test data ready");
 const br0 = await chromium.launch();
 // no map tiles needed; keep the run offline-friendly
-const br = { newContext: async o => { const c = await br0.newContext(o); await c.route(/tile\.openstreetmap\.org|berrytwin\.netlify\.app/, r => r.abort()); return c; }, close: () => br0.close() };
+const br = { newContext: async o => { const c = await br0.newContext(o); await c.route(/tile\.openstreetmap\.org|feedguard\.netlify\.app/, r => r.abort()); return c; }, close: () => br0.close() };
 await ownerApp(br, d); log("owner app:", seen.size);
 await adminPortal(br, d); log("+ admin:", seen.size);
 await desktopShell(br); log("+ desktop:", seen.size);
@@ -295,4 +295,4 @@ const obj = Object.fromEntries(keys.map(k => [k, k]));
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(obj, null, 1) + "\n");
 log(`wrote ${keys.length} strings to ${path.relative(ROOT, OUT)}`);
-log("test data (prefix Zq, emails zq-*@test.in) stays in the local test server only (/tmp/bt-blobs).");
+log("test data (prefix Zq, emails zq-*@test.in) stays in the local test server only (/tmp/fg-blobs).");
