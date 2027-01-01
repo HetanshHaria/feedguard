@@ -1,6 +1,7 @@
 // Local test server: static site + /api via the bundled function, fake Blobs + fake Brevo.
 import http from "node:http";
-const PORT = +(process.env.PORT || 8888), TMP = PORT === 8888 ? "/tmp/fg" : "/tmp/fg" + PORT;   // PORT=9001 runs a second, separate copy import fs from "node:fs"; import path from "node:path";
+const PORT = +(process.env.PORT || 8888), TMP = PORT === 8888 ? "/tmp/fg" : "/tmp/fg" + PORT;   // PORT=9001 runs a second, separate copy
+import fs from "node:fs"; import path from "node:path";
 import { BlobsServer } from "@netlify/blobs/server";
 import { rmSync } from "node:fs"; rmSync(TMP + "-blobs", { recursive: true, force: true });
 const SITE = new URL("../site/", import.meta.url).pathname;
