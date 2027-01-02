@@ -14,7 +14,7 @@ function SackCard({ s, onPress }: { s: Sack; onPress: () => void }) {
   return (
     <Card>
       <StateChip state={s.state} />
-      <T b style={{ fontSize: 20, lineHeight: 29, marginTop: 6 }}>{s.name}</T>
+      <T b style={{ fontSize: 17, lineHeight: 25, marginTop: 6 }}>{s.name}</T>
       <T>{t(ADVICE[s.state ?? "n"])}</T>
       <T muted style={{ marginTop: 6 }}>{t("feed")}: {t(feedKey(s.feed))}</T>
       {!!s.supplier && <T muted>{t("supplier")}: {s.supplier}</T>}

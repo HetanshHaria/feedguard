@@ -21,9 +21,9 @@ function Player({ onClose }: { onClose: () => void }) {
         {status === "loading" && <ActivityIndicator color="#fff" size="large" />}
       </View>
       <ScrollView contentContainerStyle={{ padding: 20 }}>
-        <Text style={[{ fontSize: 22, fontWeight: "700", color: C.ink }, dir]}>{t("videoTitle")}</Text>
-        {status === "error" && <Text style={[{ fontSize: 18, lineHeight: 27, color: C.bad, marginTop: 10 }, dir]}>{t("videoErr")}</Text>}
-        <Text style={[{ fontSize: 18, lineHeight: 30, color: C.text, marginVertical: 12 }, dir]}>{t("videoSteps")}</Text>
+        <Text style={[{ fontSize: 18, fontWeight: "600", color: C.ink }, dir]}>{t("videoTitle")}</Text>
+        {status === "error" && <Text style={[{ fontSize: 16, lineHeight: 23, color: C.bad, marginTop: 10 }, dir]}>{t("videoErr")}</Text>}
+        <Text style={[{ fontSize: 16, lineHeight: 26, color: C.text, marginVertical: 12 }, dir]}>{t("videoSteps")}</Text>
         {status === "error" && <Btn icon="globe" title={t("openBrowser")} onPress={() => Linking.openURL(URL)} />}
         <Btn ghost icon="x" title={t("close")} onPress={onClose} />
       </ScrollView>

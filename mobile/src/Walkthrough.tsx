@@ -43,14 +43,14 @@ export default function Walkthrough({ steps, onDone, onVideo }: { steps: Step[];
 }
 const make = (C: Palette) => StyleSheet.create({
   top: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingHorizontal: 16, paddingTop: 10, minHeight: 60 },
-  skip: { minHeight: 48, minWidth: 48, paddingHorizontal: 12, justifyContent: "center" }, skipT: { fontSize: 18, fontWeight: "600", color: C.muted },
+  skip: { minHeight: 48, minWidth: 48, paddingHorizontal: 12, justifyContent: "center" }, skipT: { fontSize: 16, fontWeight: "600", color: C.muted },
   scroll: { flexGrow: 1, justifyContent: "center", padding: 24 },
   art: { minHeight: 190, alignItems: "center", justifyContent: "center", marginBottom: 20 },
   logo: { width: 150, height: 150, borderRadius: 33 },
   ring: { width: 150, height: 150, borderRadius: 75, backgroundColor: C.soft, alignItems: "center", justifyContent: "center" },
-  states: { gap: 14, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 14, padding: 20 },
-  step: { fontSize: 16, fontWeight: "600", color: C.muted },
-  h: { fontSize: 26, lineHeight: 36, fontWeight: "700", color: C.ink, marginTop: 4 },
-  p: { fontSize: 19, lineHeight: 29, color: C.text, marginTop: 10 },
+  states: { gap: 14, backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 10, padding: 20 },
+  step: { fontSize: 15, fontWeight: "600", color: C.muted },
+  h: { fontSize: 21, lineHeight: 30, fontWeight: "600", color: C.ink, marginTop: 4 },
+  p: { fontSize: 16, lineHeight: 25, color: C.text, marginTop: 10 },
   foot: { paddingHorizontal: 20, paddingBottom: 14 }
 });

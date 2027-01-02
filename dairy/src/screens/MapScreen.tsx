@@ -38,7 +38,7 @@ export default function MapScreen() {
     <Page title={t("map")} live={live}>
       {d && <>
         <T>{t("mapHelp", { n: d.min_farms })}</T>
-        {key !== "[]" && <View style={{ height: 320, borderRadius: 12, overflow: "hidden", marginVertical: 12, borderWidth: 1, borderColor: C.line }}>
+        {key !== "[]" && <View style={{ height: 320, borderRadius: 10, overflow: "hidden", marginVertical: 12, borderWidth: 1, borderColor: C.line }}>
           <WebView source={{ html, baseUrl: BASE + "/" }} originWhitelist={["*"]} nestedScrollEnabled setSupportMultipleWindows={false}
             onShouldStartLoadWithRequest={r => { if (r.url === "about:blank" || r.url.startsWith(BASE + "/")) return true; if (r.url.startsWith("https://")) Linking.openURL(r.url).catch(() => {}); return false; }} />
         </View>}
@@ -47,7 +47,7 @@ export default function MapScreen() {
         {list.map(a => (
           <Card key={a.name} onPress={() => setOpen(open === a.name ? "" : a.name)}>
             <StateChip state={stateOf(a)} size={22} />
-            <T b style={{ fontSize: 20, lineHeight: 29, marginTop: 4 }}>{a.name}</T>
+            <T b style={{ fontSize: 17, lineHeight: 25, marginTop: 4 }}>{a.name}</T>
             <T muted>{t("farmsN", { n: a.farms })}</T>
             <Counts list={[[3, a.red], [2, a.amber], [1, a.green]]} />
             {open === a.name && <View style={{ marginTop: 10 }}>{a.months.length ? [...a.months].reverse().map(m => (

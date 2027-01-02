@@ -28,5 +28,6 @@ for f in ("desktop/ui/shell.html",):
 add("A red light does not clear by itself, even if the numbers fall. In the app, mark the sack as thrown away, then put the probe in a new sack. Drying does not make a red sack safe.")
 out.pop("A red light does not clear by itself, even if the numbers fall. In the app, mark the sack as dried or discarded.", None)
 for s in ("Red line", "Amber line", "Damp above 70%", "Around"): add(s)      # drawn inside charts
+for m in ("auto", "light", "dark"): add(f"Theme: {m}"); add(f"Theme: {m} (click to change)"); add(m.capitalize())   # assets/theme.js, whichever the test saw
 out.pop("About", None)
 json.dump(dict(sorted(out.items())), open(R + "/site/assets/i18n/en.json", "w"), ensure_ascii=False, indent=0); print(len(out), "sentences,", sum(map(len, out)), "characters")

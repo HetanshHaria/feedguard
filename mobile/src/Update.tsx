@@ -36,8 +36,8 @@ export default function UpdateGate({ app, children }: { app: "" | "dairy_"; chil
   const open = () => { if (u) Linking.openURL(u.url).catch(() => {}); };
   if (u?.required) return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg, justifyContent: "center", padding: 24 }}>
-      <Text style={[{ fontSize: 26, fontWeight: "700", color: C.ink }, dir]}>{t("updNeedT")}</Text>
-      <Text style={[{ fontSize: 19, lineHeight: 29, color: C.text, marginVertical: 14 }, dir]}>{t("updNeedB")}</Text>
+      <Text style={[{ fontSize: 21, fontWeight: "600", color: C.ink }, dir]}>{t("updNeedT")}</Text>
+      <Text style={[{ fontSize: 16, lineHeight: 25, color: C.text, marginVertical: 14 }, dir]}>{t("updNeedB")}</Text>
       <Btn title={t("updBtn")} onPress={open} />
     </SafeAreaView>
   );
@@ -45,7 +45,7 @@ export default function UpdateGate({ app, children }: { app: "" | "dairy_"; chil
     {u && app && <SafeAreaView edges={["top"]} style={{ backgroundColor: C.btn }}>
       <View style={{ flexDirection: "row", alignItems: "center" }}>
         <Pressable onPress={open} accessibilityRole="button" style={{ flex: 1, minHeight: 52, justifyContent: "center", paddingHorizontal: 16, paddingVertical: 6 }}>
-          <Text style={[{ color: C.onBtn, fontSize: 17, fontWeight: "600" }, dir]}>{t("updT", { v: u.v })}</Text>
+          <Text style={[{ color: C.onBtn, fontSize: 15, fontWeight: "600" }, dir]}>{t("updT", { v: u.v })}</Text>
         </Pressable>
         <Pressable onPress={() => setU(null)} accessibilityRole="button" accessibilityLabel={t("close")} style={{ width: 52, height: 52, alignItems: "center", justifyContent: "center" }}><Icon name="x" size={24} color={C.onBtn} /></Pressable>
       </View>

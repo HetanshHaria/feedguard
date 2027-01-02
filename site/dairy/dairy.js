@@ -30,7 +30,7 @@ const busy = async (b, fn) => { b.disabled = true; try { await fn(); } catch (e)
 
 /* ---------- sign in ---------- */
 function signIn() {
-  root.innerHTML = `<main class="d-sign"><div class="row"><a class="brand" href="/"><img class="wide" src="/assets/logo-wide.png" alt="FeedGuard" width="159" height="44"></a><button data-lang-picker type="button"></button></div>
+  root.innerHTML = `<main class="d-sign"><div class="row"><a class="brand" href="/"><img class="wide" src="/assets/logo-wide.png" alt="FeedGuard" width="159" height="44"></a><button data-lang-picker type="button"></button><button class="theme-btn" data-theme-toggle type="button"></button></div>
     <h1>For dairies</h1><p>See the feed-safety log of the farms that share it with you.</p>
     <form id="f1"><div class="field"><label for="em">Your email</label><input id="em" type="email" required autocomplete="email"></div><button class="btn">Email me a code</button></form>
     <form id="f2" class="hide"><p><span>We sent a 6-digit code to</span> <b data-no-tr id="to"></b></p><div class="field"><label for="cd">Code from the email</label><input id="cd" class="code-input" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required></div>
@@ -117,6 +117,7 @@ async function settings() {
   const { account: a, org } = await load("/me");
   shell("Settings", `<form id="sf" style="max-width:440px"><div class="field"><label for="nm">Your name</label><input id="nm" value="${esc(a.name)}" maxlength="80" autocomplete="name"></div><button class="btn">Save name</button></form>
     <h2>Language</h2><select data-lang-picker aria-label="Language" style="max-width:440px"></select>
+    <h2>Screen colours</h2><button class="btn ghost" data-theme-toggle data-theme-label type="button"></button>
     <h2>Account</h2><dl class="d-facts"><div><dt>Email</dt><dd>${U(a.email)}</dd></div>${org ? `<div><dt>Co-operative</dt><dd>${U(org.name)}</dd></div>` : ""}</dl><button class="btn danger" id="so" type="button">Sign out</button>
     <p style="margin-top:28px"><a href="/support/">Help</a> &nbsp; <a href="/legal/privacy.html">Privacy</a></p>`, { tab: "#/settings" });
   $("#sf").onsubmit = e => { e.preventDefault(); busy($("#sf .btn"), async () => { await api("/me", { name: $("#nm").value.trim() }); toast(T("Saved")); }); };

@@ -13,7 +13,7 @@ import LogView from "./screens/LogView";
 import MapScreen from "./screens/MapScreen";
 import Settings from "./screens/Settings";
 import SignIn from "./screens/SignIn";
-import { useC } from "./theme";
+import { useC, useScheme } from "./theme";
 import UpdateGate from "./Update";
 import Video from "./Video";
 import Walkthrough, { Step } from "./Walkthrough";
@@ -64,7 +64,7 @@ function Main() {
             <Pressable key={k} onPress={() => { if (k === tab) { setFarm(null); setLog(null); } setTab(k); }} accessibilityRole="tab" accessibilityState={{ selected: k === tab }}
               style={{ flex: 1, minHeight: 64, alignItems: "center", justifyContent: "center", gap: 3, borderTopWidth: 3, borderColor: k === tab ? C.acc : "transparent" }}>
               <Icon name={icon} size={26} color={k === tab ? C.acc : C.muted} />
-              <Text numberOfLines={1} style={{ fontSize: 16, fontWeight: "600", color: k === tab ? C.acc : C.muted }}>{t(k)}</Text>
+              <Text numberOfLines={1} style={{ fontSize: 15, fontWeight: "600", color: k === tab ? C.acc : C.muted }}>{t(k)}</Text>
             </Pressable>))}
         </View>
       </SafeAreaView>)}
@@ -76,6 +76,6 @@ function Main() {
 }
 
 export default function App() {
-  const C = useC();
-  return <SafeAreaProvider style={{ backgroundColor: C.bg }}><StatusBar style="auto" /><I18nProvider><UpdateGate app="dairy_"><Main /></UpdateGate></I18nProvider></SafeAreaProvider>;
+  const C = useC(), scheme = useScheme();
+  return <SafeAreaProvider style={{ backgroundColor: C.bg }}><StatusBar style={scheme === "dark" ? "light" : "dark"} /><I18nProvider><UpdateGate app="dairy_"><Main /></UpdateGate></I18nProvider></SafeAreaProvider>;
 }

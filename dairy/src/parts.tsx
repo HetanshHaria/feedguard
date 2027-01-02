@@ -9,7 +9,7 @@ import { stateWord } from "./ui";
 
 export function T({ children, b, h, muted, style }: { children: React.ReactNode; b?: boolean; h?: boolean; muted?: boolean; style?: TextStyle | TextStyle[] }) {
   const C = useC(), { dir } = useT();
-  return <Text accessibilityRole={h ? "header" : undefined} style={[{ fontSize: 17, lineHeight: 26, color: muted ? C.muted : C.text }, b && { fontWeight: "700", color: C.ink }, h && { fontSize: 22, lineHeight: 32, fontWeight: "700", color: C.ink }, dir, style]}>{children}</Text>;
+  return <Text accessibilityRole={h ? "header" : undefined} style={[{ fontSize: 15, lineHeight: 23, color: muted ? C.muted : C.text }, b && { fontWeight: "600", color: C.ink }, h && { fontSize: 18, lineHeight: 26, fontWeight: "600", color: C.ink }, dir, style]}>{children}</Text>;
 }
 export function Card({ children, onPress, style, label }: { children: React.ReactNode; onPress?: () => void; style?: ViewStyle; label?: string }) {
   const s = useStyles(make), C = useC();
@@ -24,7 +24,7 @@ export function Choice<V extends string | number>({ value, options, onChange }: 
   const s = useStyles(make), C = useC();
   return <View style={s.chips}>{options.map(([v, label]) => (
     <Pressable key={v} onPress={() => onChange(v)} accessibilityRole="button" accessibilityState={{ selected: v === value }} style={[s.chip, v === value && { backgroundColor: C.btn, borderColor: C.btn }]}>
-      <Text style={{ fontSize: 17, fontWeight: "600", color: v === value ? C.onBtn : C.ink }}>{label}</Text>
+      <Text style={{ fontSize: 15, fontWeight: "600", color: v === value ? C.onBtn : C.ink }}>{label}</Text>
     </Pressable>))}</View>;
 }
 /** "2 Use first": number, icon and word of every state that occurs. */
@@ -32,7 +32,7 @@ export function Counts({ list }: { list: [State, number][] }) {
   const C = useC(), { t } = useT();
   return <View style={{ flexDirection: "row", flexWrap: "wrap", columnGap: 16, rowGap: 6, marginTop: 8 }}>{list.filter(x => x[1] > 0).map(([st, n]) => (
     <View key={String(st)} style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
-      <StateIcon state={st} size={20} /><Text style={{ fontSize: 17, fontWeight: "600", color: C.state[st ?? "n"] }}>{n} {t(stateWord(st))}</Text>
+      <StateIcon state={st} size={20} /><Text style={{ fontSize: 15, fontWeight: "600", color: C.state[st ?? "n"] }}>{n} {t(stateWord(st))}</Text>
     </View>))}</View>;
 }
 export function Warn({ children, ok }: { children: React.ReactNode; ok?: boolean }) {
@@ -60,12 +60,12 @@ export function Page({ title, onBack, live, gone, children }: { title: string; o
   );
 }
 const make = (C: Palette) => StyleSheet.create({
-  card: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 12, padding: 16, marginBottom: 12 },
-  input: { fontSize: 19, color: C.ink, backgroundColor: C.card, borderWidth: 1.5, borderColor: C.line, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 12, minHeight: 54, marginTop: 6 },
+  card: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line, borderRadius: 10, padding: 16, marginBottom: 12 },
+  input: { fontSize: 16, color: C.ink, backgroundColor: C.card, borderWidth: 1.5, borderColor: C.line, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 12, minHeight: 54, marginTop: 6 },
   chips: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginVertical: 10 },
   chip: { minHeight: 48, justifyContent: "center", paddingHorizontal: 16, borderRadius: 24, borderWidth: 1, borderColor: C.line, backgroundColor: C.card },
   warn: { flexDirection: "row", gap: 10, alignItems: "center", backgroundColor: C.warn, borderWidth: 1, borderColor: C.line, borderRadius: 10, padding: 14, marginVertical: 10 },
   head: { flexDirection: "row", alignItems: "center", minHeight: 60, paddingHorizontal: 8, paddingVertical: 6, borderBottomWidth: 1, borderColor: C.line, backgroundColor: C.card },
   back: { width: 48, height: 48, alignItems: "center", justifyContent: "center" },
-  title: { flex: 1, fontSize: 22, lineHeight: 30, fontWeight: "700", color: C.ink, paddingHorizontal: 8 }
+  title: { flex: 1, fontSize: 18, lineHeight: 26, fontWeight: "600", color: C.ink, paddingHorizontal: 8 }
 });

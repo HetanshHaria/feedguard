@@ -1,4 +1,4 @@
-/* FeedGuard theme: "auto" (follow the device), "light" or "dark".
+/* FeedGuard theme: "auto" (the default: follow the device or, in the phone app, the phone), "light" or "dark".
    Loaded in <head> before the CSS paints, so pages never flash the wrong colours.
    Any element with [data-theme-toggle] becomes a switch that cycles Auto → Light → Dark. */
 (function () {
@@ -7,7 +7,8 @@
   var KEY = "fg-theme", root = document.documentElement;
   var mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
   function mode() { try { var m = localStorage.getItem(KEY); return m === "light" || m === "dark" ? m : "auto"; } catch (e) { return "auto"; } }
-  function resolved(m) { return m === "auto" ? (mq && mq.matches ? "dark" : "light") : m; }
+  var sys = (window.__fgNativeInfo && window.__fgNativeInfo.scheme) || null;   // set by the phone app
+  function resolved(m) { return m === "auto" ? (sys === "dark" || sys === "light" ? sys : mq && mq.matches ? "dark" : "light") : m; }
   var ICON = {
     auto: '<path d="M12 3a9 9 0 1 0 0 18z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="9"/>',
     light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -28,18 +29,19 @@
     root.setAttribute("data-theme", r);
     root.style.colorScheme = r;
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", r === "dark" ? "#0b1220" : "#ffffff");
+    if (meta) meta.setAttribute("content", r === "dark" ? "#0b1610" : "#ffffff");
     paintToggles();
     try { window.dispatchEvent(new CustomEvent("fg-theme", { detail: { mode: m, theme: r } })); } catch (e) {}
   }
   function set(m) {
-    try { if (m === "auto") localStorage.removeItem(KEY); else localStorage.setItem(KEY, m); } catch (e) {}
+    try { localStorage.setItem(KEY, m); } catch (e) {}
     // In the desktop app, the choice is shared with the app's own screens and the dashboard.
     try { if (window.fgDesktop && window.fgDesktop.setTheme) window.fgDesktop.setTheme(m); } catch (e) {}
     apply();
   }
   function cycle() { var m = mode(); set(m === "auto" ? "light" : m === "light" ? "dark" : "auto"); }
-  window.fgTheme = { mode: mode, theme: function () { return resolved(mode()); }, set: set, cycle: cycle, paint: paintToggles };
+  window.fgTheme = { mode: mode, theme: function () { return resolved(mode()); }, set: set, cycle: cycle, paint: paintToggles,
+    setSystem: function (s) { sys = s === "dark" || s === "light" ? s : null; apply(); } };
   if (mq) { var on = function () { if (mode() === "auto") apply(); }; mq.addEventListener ? mq.addEventListener("change", on) : mq.addListener(on); }
   window.addEventListener("storage", function (e) { if (e.key === KEY) apply(); });
   document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-theme-toggle]"); if (t) { e.preventDefault(); cycle(); } });

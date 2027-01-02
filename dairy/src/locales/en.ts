@@ -12,6 +12,7 @@ const en = {
   w4t: "Look at the colour", w4b: "Farms that need help come first. Open a farm to see its sacks and its feed-safety log.",
   w5t: "Write a visit note", w5b: "The farmer gets your note in the app. You can also share the log as a PDF and see damp areas on the map.",
   watchVideo: "Watch the setup video", videoTitle: "How to set up a probe", videoErr: "The video did not play. Check the internet.", openBrowser: "Open in the browser",
+  screenColours: "Screen colours", themeAuto: "Auto", themeLight: "Light", themeDark: "Dark",
   videoSteps: "1. Charge the probe.\n2. Hold its button for 2 seconds.\n3. Add it in the app.\n4. Push it into the sack.\n5. Wait 24 hours while it learns.",
   signT: "Sign in", email: "Your email", sendCode: "Send me the code", badEmail: "Check the email address.", codeSent: "We sent a code to {email}. Look in spam too.", code6: "6-digit code",
   yourName: "Your name", yourDairy: "Your dairy or co-operative", otherEmail: "Use another email", codeWrong: "That code is not right. Check the newest email.",
