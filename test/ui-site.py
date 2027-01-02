@@ -64,7 +64,7 @@ def main():
                 pg.screenshot(path=f"{SHOTS}site-{name}-{size}-{LANG}{'-dark' if theme == 'dark' else ''}.png", full_page=full)
         for size in ("phone", "desktop"):
             c = context(size); pg = page(c)
-            for path, name in [("/", "home"), ("/support/", "support"), ("/download/", "download"), ("/legal/privacy.html", "privacy"), ("/legal/terms.html", "terms")]:
+            for path, name in [("/", "home"), ("/support/", "support"), ("/download/", "download"), ("/legal/privacy.html", "privacy"), ("/legal/terms.html", "terms"), ("/iphone/", "iphone"), ("/iphone/dairy/", "iphone-dairy"), ("/app/?gate=1", "gate-app"), ("/dairy/?gate=1&code=ABC123", "gate-dairy")]:
                 pg.goto(H + path); pg.wait_for_load_state("networkidle"); shot(pg, name, size)
             pg.goto(H + "/"); seen = []
             for v in (0, 8, 15, 24): pg.eval_on_selector("#day", "(e,v)=>{e.value=v;e.oninput()}", str(v)); seen.append(pg.get_attribute("#tchip .st", "class"))

@@ -12,3 +12,4 @@ test/*.png
 hardware/
 site/server/
 dist/
+test/shots/

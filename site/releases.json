@@ -23,7 +23,7 @@
  "ios": {
   "version": "1.0.0",
   "min": "1.0.0",
-  "url": "",
+  "url": "/iphone/",
   "sha256": "",
   "notes": ""
  },
@@ -37,7 +37,7 @@
  "dairy_ios": {
   "version": "1.0.0",
   "min": "1.0.0",
-  "url": "",
+  "url": "/iphone/dairy/",
   "sha256": "",
   "notes": ""
  },

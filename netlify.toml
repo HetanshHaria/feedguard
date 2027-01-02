@@ -106,6 +106,12 @@
   force = true
 
 [[redirects]]
+  from = "/iphone/*"
+  to = "https://hetanshharia.github.io/feedguard/iphone/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/legal/*"
   to = "https://hetanshharia.github.io/feedguard/legal/:splat"
   status = 200

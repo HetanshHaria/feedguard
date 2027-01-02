@@ -53,7 +53,7 @@ function shell(title, inner, actions = "") {
   const h = location.hash || "#/";
   root.innerHTML = `<div class="shell"><aside class="side scroll"><a class="brand" href="#/"><img src="/assets/logo.svg" alt="">FeedGuard<span class="adm">Admin</span></a>
     ${NAV.map(([href, ic, l]) => `<a class="nl ${h === href ? "on" : ""}" href="${href}"><span class="ic">${icon(ic, 17)}</span>${l}</a>`).join("")}
-    <div class="sp" style="flex:1"></div><div class="foot hide-m">${U(whoami?.email)} · ${U(whoami?.role)}<br><a href="#" id="so">Sign out</a> · <a href="/app/">App</a></div></aside>
+    <div class="sp" style="flex:1"></div><div class="foot hide-m">${U(whoami?.email)} · ${U(whoami?.role)}<br><a href="#" id="so">Sign out</a> · <a href="/app/sim/">Simulator</a></div></aside>
     <main class="main"><div class="topbar"><h1>${title}</h1>${actions}<button data-lang-picker></button><button class="theme-btn" data-theme-toggle type="button"></button></div><div class="content"><div id="view">${inner}</div></div></main></div>`;
   const so = $("#so"); if (so) so.onclick = async e => { e.preventDefault(); try { await api("/admin/signout", {}); } catch {} session = null; sessionStorage.removeItem("fg.admin"); render(); };
 }

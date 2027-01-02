@@ -84,7 +84,10 @@ async function removeAll() {
   for (const d of devs) await api(`/devices/${d.id}/unpair`, {});
   return devs.length + sacks.length;
 }
+// The live run uses a real account, so it is offered only inside the apps (and on a developer's own computer).
+const INAPP = /\bElectron\/|\bFeedGuard(Dairy)?\//.test(navigator.userAgent) || !!window.__fgNativeInfo || navigator.standalone === true || ["localhost", "127.0.0.1"].includes(location.hostname);
 function livePanel() {
+  if (!INAPP) { $("#live").innerHTML = `<section class="card" style="margin-bottom:14px"><h2>Run on the live servers</h2><p>This website only shows the simulation. To send virtual probes to your own account, open the simulator in the FeedGuard app for Windows or Mac.</p><a class="btn ghost" href="/download/">${icon("download", 22)}<span>Get the app</span></a></section>`; return; }
   $("#live").innerHTML = session() ? `<section class="card" style="margin-bottom:14px"><h2>Run on the live servers</h2><p class="intro">Virtual probes send seven days of readings to your own FeedGuard account in a few minutes. You see the sacks in the app and get real alerts on your phone and by email.</p>
     <div class="pick">${Object.entries(KINDS).map(([k, [n, d]]) => `<label class="tick"><input type="checkbox" value="${k}" ${["damp", "wifi", "lowbat", "moved"].includes(k) ? "checked" : ""}><span>${n}<span class="hint">${d}</span></span></label>`).join("")}</div>
     <p class="say" id="lsay" role="status">Choose up to 4. Starting removes older simulated probes and sacks.</p>
