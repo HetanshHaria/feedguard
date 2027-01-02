@@ -296,6 +296,7 @@ async function admins() {
   shell("Admins", spin);
   const j = await api("/admin/admins");
   $("#view").innerHTML = `<div class="card" style="max-width:640px"><p class="muted small">The owner (the support inbox set on the server) is always an admin and is the only one who can add or remove others.</p>
+    ${(j.fixed || []).map(e => `<div class="row" style="padding:8px 0;border-top:1px solid var(--line-2)"><span class="grow">${U(e)}</span><span class="tiny muted">set in Netlify</span></div>`).join("")}
     ${j.admins.map(a => `<div class="row" style="padding:8px 0;border-top:1px solid var(--line-2)"><span class="grow">${U(a.email)}</span><span class="tiny muted">added ${fmt(a.added)}</span>${j.owner_is_you ? `<button class="btn danger sm" data-rm="${esc(a.email)}">Remove</button>` : ""}</div>`).join("") || `<p class="small muted">No other admins.</p>`}
     ${j.owner_is_you ? `<form id="add" class="row" style="margin-top:14px;flex-wrap:nowrap"><input name="email" type="email" placeholder="teammate@email.com" required><button class="btn">Add admin</button></form>` : ""}</div>`;
   const f = $("#add"); if (f) f.onsubmit = async e => { e.preventDefault(); await api("/admin/admins", { email: new FormData(f).get("email") }); render(); };

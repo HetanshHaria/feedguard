@@ -35,7 +35,7 @@ The light and buzzer work with no phone and no internet.
 1. GitHub: push to `main`; Settings → Pages → Source: **GitHub Actions**.
 2. Netlify: new project from this repo, name **`feedguard-khetlabs`** exactly. No build command.
 3. Netlify → Project configuration → Environment variables (scope: Functions). Paste them yourself, never in chat or code:
-   `BREVO_API_KEY`, `BREVO_SENDER_EMAIL` (a sender verified in Brevo), `FEEDGUARD_SUPPORT_EMAIL` (support inbox **and main owner of the admin portal**), optional `EXPO_ACCESS_TOKEN`.
+   `BREVO_API_KEY`, `BREVO_SENDER_EMAIL` (a sender verified in Brevo), `FEEDGUARD_SUPPORT_EMAIL` (support inbox **and main owner of the admin portal**), optional `FEEDGUARD_ADMIN_EMAILS` (more admins, separated by commas), optional `EXPO_ACCESS_TOKEN`.
 4. Netlify → Access & security → Visitor access: turn the team login off. Redeploy.
 5. Brevo → Security → Authorised IPs: off (Netlify has no fixed IP).
 6. Open `/admin/`, sign in, Email → **Check + send test**. Then Admins → add the second admin.

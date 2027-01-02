@@ -1288,9 +1288,11 @@ async function sessionFor(req, kind = "user") {
   if (!acct || acct.revoked) return null;
   return { ...s, acct, tokHash: await sha256(tok) };
 }
+var fixedAdmins = () => env("FEEDGUARD_ADMIN_EMAILS").toLowerCase().split(/[,;\s]+/).filter(isEmail);
 async function isAdmin(email) {
   const owner = env("FEEDGUARD_SUPPORT_EMAIL").toLowerCase();
   if (owner && email === owner) return "owner";
+  if (fixedAdmins().includes(email)) return "admin";
   const admins = await get("sys/admins") || [];
   const a = admins.find((x) => x.email === email);
   return a ? a.role || "admin" : null;
@@ -2897,7 +2899,7 @@ async function adminRoute(req, url, path, method, body) {
     return json(200, { ok: true, audit: out });
   }
   if (path === "/admin/admins") {
-    if (method === "GET") return json(200, { ok: true, owner_is_you: role === "owner", admins: await get("sys/admins") || [] });
+    if (method === "GET") return json(200, { ok: true, owner_is_you: role === "owner", fixed: fixedAdmins(), admins: await get("sys/admins") || [] });
     if (role !== "owner") return json(403, { error: "Only the owner can change administrators." });
     const e = clean(body.email, 254).toLowerCase();
     if (!isEmail(e)) return json(400, { error: "Invalid email." });

@@ -8,7 +8,7 @@ const SITE = new URL("../site/", import.meta.url).pathname;
 const blobs = new BlobsServer({ directory: TMP + "-blobs", port: PORT + 1000, token: "tok" });
 await blobs.start();
 process.env.NETLIFY_BLOBS_CONTEXT = Buffer.from(JSON.stringify({ edgeURL: "http://localhost:" + (PORT + 1000) + "", token: "tok", siteID: "site1", uncachedEdgeURL: "http://localhost:" + (PORT + 1000) + "" })).toString("base64");
-Object.assign(process.env, { BREVO_API_KEY: "test", BREVO_SENDER_EMAIL: "noreply@feedguard.test", FEEDGUARD_SUPPORT_EMAIL: "owner@test.in" });
+Object.assign(process.env, { BREVO_API_KEY: "test", BREVO_SENDER_EMAIL: "noreply@feedguard.test", FEEDGUARD_SUPPORT_EMAIL: "owner@test.in", FEEDGUARD_ADMIN_EMAILS: "Fixed@test.in, other@test.in" });
 globalThis.MAIL = []; const PUSH = []; fs.writeFileSync(TMP + "-push.json", "[]");
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (u, o) => {
