@@ -7,7 +7,7 @@ $("#top").innerHTML = `<div class="wrap"><a class="brand" href="/"><img class="w
 const mb = $(".menu-btn"); mb.onclick = () => mb.setAttribute("aria-expanded", $("#menu").classList.toggle("open"));
 $("#menu").onclick = () => $("#menu").classList.remove("open");
 $("#foot").innerHTML = `<div class="wrap"><ul><li><a href="/app/sim/">Simulator</a></li><li><a href="/download/">Download the apps</a></li><li><a href="/iphone/">iPhone app</a></li><li><a href="/support/">Help</a></li><li><a href="/legal/privacy.html">Privacy</a></li><li><a href="/legal/terms.html">Terms</a></li></ul>
-  <p>FeedGuard is a student prototype by KhetLabs, Anand Niketan Satellite, Ahmedabad: <span data-no-tr>Rishabh Khara, Nevaan Mehta, Hetansh Haria, Hriday Shyamdasani, Indra Agarwal</span>. It gives an early warning. It is not an aflatoxin test.</p></div>`;
+  <p>FeedGuard is made by KhetLabs, Anand Niketan Satellite, Ahmedabad: <span data-no-tr>Rishabh Khara, Nevaan Mehta, Hetansh Haria, Hriday Shyamdasani, Indra Agarwal</span>. An early warning for mould in stored cattle feed.</p></div>`;
 document.querySelectorAll("form[data-support]").forEach(f => {
   f.innerHTML = `<div class="field"><label for="sn">Your name</label><input id="sn" name="name" autocomplete="name" maxlength="100"></div>
     <div class="field"><label for="se">Email</label><input id="se" name="email" type="email" required autocomplete="email"></div>

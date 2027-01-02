@@ -36,6 +36,8 @@
   else steps = dairy ? btn("/download/", "Get FeedGuard Dairy on a phone") : btn("/download/#desktop", "Download FeedGuard for Windows or Mac");
 
   function paint() {
+    var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/assets/web.css"; document.head.appendChild(css);
+    document.documentElement.classList.add("fgw");
     var root = document.getElementById("root") || document.body;
     document.title = name;
     root.innerHTML =

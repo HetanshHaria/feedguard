@@ -16,6 +16,8 @@ FeedGuard is a probe you push into a sack of cattle feed. Every 15 minutes it me
 | Decisions, handover | `docs/` | `DECISIONS.md`, `HANDOVER.md` |
 | Tests | `test/` | See below |
 
+**Where FeedGuard runs.** The website shows only the simulation (`/app/sim/`). Real use (signing in, probes, sacks, alerts) happens in the apps: the Android apps, the Windows and Mac app, and on iPhone and iPad the Home Screen web apps added from Safari at `/iphone/` and `/iphone/dairy/`. Opened in an ordinary browser, `/app/` and `/dairy/` show where to get the app (`site/assets/gate.js`); on `localhost`, or with `?gate=1`, the tests can reach both sides. Shared log links (`/log/`) and the admin portal still open in any browser. The public pages use the BerryTwin look: `site/assets/web.css` and `site/assets/motion.js`.
+
 Live address: **https://feedguard-khetlabs.netlify.app** (see `docs/HANDOVER.md` for whether it is up yet).
 
 ## How the pieces talk
