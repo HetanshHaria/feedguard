@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Get the app | FeedGuard</title>
-<meta name="description" content="Get FeedGuard for Android, iPhone, Windows and Mac, or add the web app to your Home Screen.">
+<meta name="description" content="Get FeedGuard for Android, iPhone, Windows and Mac.">
 <meta name="theme-color" content="#135235">
 <link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/assets/app-icon-180.png">
 <script src="/assets/theme.js"></script>
 <script src="/assets/i18n.js"></script>
 <link rel="stylesheet" href="/assets/fg.css">
+<link rel="stylesheet" href="/assets/web.css">
+<script defer src="/assets/motion.js"></script>
 </head>
 <body>
 <header class="w-nav" id="top"></header>
 <main class="w-page"><div class="wrap">
 <h1>Get the FeedGuard app</h1>
-<p class="w-lead">The web app works now on any phone or computer. There is nothing to download.</p>
-<div class="row" style="gap:12px"><a class="btn" href="/app/">Open the farmer app</a><a class="btn ghost" href="/dairy/">Open the dairy app</a></div>
-<h2>Put the web app on your Home Screen</h2>
+<p class="w-lead">The website only shows a simulation. You use FeedGuard with real probes and sacks in the apps.</p>
+<div class="row" style="gap:12px"><a class="btn ghost" href="/app/sim/">Try the simulator</a></div>
 <div class="w-two txt" style="max-width:none">
-<div><h3>Android phone</h3><ol><li>Open the web app in Chrome.</li><li>Tap the three dots at the top right.</li><li>Tap "Add to Home screen", then "Install".</li></ol></div>
-<div><h3>iPhone or iPad</h3><ol><li>Open the web app in Safari.</li><li>Tap the Share button.</li><li>Tap "Add to Home Screen", then "Add".</li></ol></div>
-<div><h3>Computer</h3><ol><li>Open the web app in Chrome or Edge.</li><li>Click the install button at the right of the address bar.</li></ol></div>
-<div><h3>Good to know</h3><p>The app keeps a copy of the last data it loaded, so you can read it without internet. Pairing a probe by Bluetooth needs Chrome on Android, Windows or Mac.</p></div></div>
+<div id="farm"><h3>FeedGuard, for farmers</h3><p>Your sacks, alerts, probes and feed-safety log. On Android, Windows and Mac, download it below. On iPhone, add it from Safari.</p><p><a class="btn ghost" href="/iphone/">FeedGuard for iPhone</a></p></div>
+<div id="dairy"><h3>FeedGuard Dairy, for dairies and co-operatives</h3><p>The farms that share with you, their logs and the village map. On Android, download it below. On iPhone, add it from Safari.</p><p><a class="btn ghost" href="/iphone/dairy/">FeedGuard Dairy for iPhone</a></p></div>
+<div><h3>iPhone and iPad</h3><ol><li>Open the iPhone page in <b>Safari</b> (it does not work in other browsers).</li><li>Tap the Share button, then "Add to Home Screen", then "Add".</li><li>Always open FeedGuard from the Home Screen icon.</li></ol></div>
+<div><h3>Good to know</h3><p>Pairing a probe by Bluetooth works in the Android app and the Windows and Mac app. On an iPhone, pair with the 6-digit Wi-Fi code. A dairy that gets a log link can open that one log in any browser.</p></div></div>
 <h2>Apps to download</h2>
 <table class="w-tbl"><tbody id="dl"></tbody></table>
 </div></main>
@@ -29,9 +30,9 @@
 <script type="module" src="/support/site.js"></script>
 <script type="module">
 import { icon } from "/assets/icons.js";
-const P = [["android", "smartphone", "FeedGuard for Android", "Download the APK"], ["ios", "smartphone", "FeedGuard for iPhone", "Open"], ["desktop", "monitor", "FeedGuard for Windows", "Download the installer"], ["mac", "laptop", "FeedGuard for Mac", "Download the app"], ["dairy_android", "users", "FeedGuard Dairy for Android", "Download the APK"], ["dairy_ios", "users", "FeedGuard Dairy for iPhone", "Open"]];
+const P = [["android", "smartphone", "FeedGuard for Android", "Download the APK"], ["ios", "smartphone", "FeedGuard for iPhone", "Add from Safari"], ["desktop", "monitor", "FeedGuard for Windows", "Download the installer"], ["mac", "laptop", "FeedGuard for Mac", "Download the app"], ["dairy_android", "users", "FeedGuard Dairy for Android", "Download the APK"], ["dairy_ios", "users", "FeedGuard Dairy for iPhone", "Add from Safari"]];
 const dl = document.getElementById("dl");
-dl.innerHTML = P.map(([k, ic, n]) => `<tr><th>${icon(ic, 22)} <span>${n}</span></th><td id="${k}"><span class="spin"></span></td></tr>`).join("");
+dl.innerHTML = P.map(([k, ic, n]) => `<tr id="row-${k}"><th>${icon(ic, 22)} <span>${n}</span></th><td id="${k}"><span class="spin"></span></td></tr>`).join("");
 P.forEach(async ([k, , , go]) => {
   const c = document.getElementById(k);
   try {

@@ -41,3 +41,11 @@ All limits are **starting guesses** until a damp sack is tested against a dry on
 
 ## Logo and colours
 The logo was made by the owner with Gemini (`brand/feedguard-logo.png`); `tools/brand.py` cuts every icon from it. The brief's amber `#F57F17` was replaced by the logo's colours: navy for buttons, deep green for brand areas, amber for accents. Buttons are navy, not green, so they are never mistaken for the "Fine" state.
+
+## Website shows only the simulation (2 January 2027)
+| Asked for | Done | Why |
+|---|---|---|
+| "Only simulation in website and real use in apps" | `/app/` and `/dairy/` run only inside the Android WebView (user agent `FeedGuard/`), the desktop app (Electron) and iPhone Home Screen apps (`navigator.standalone`). In a browser they show a signpost to the apps and the simulator. The simulator's live run is offered only inside the apps. | The browser pages stay useful as the thing the apps load; the signpost is a guide, not security, since the API still needs a sign-in. |
+| "iPhone web apps that only open on Safari" | `/iphone/` and `/iphone/dairy/` show the Add to Home Screen steps only in Safari; other iPhone browsers are told to open the page in Safari. The Home Screen app starts at `/app/?iphone=1` or `/dairy/?iphone=1`. | Safari is the browser that adds real Home Screen apps on every iOS version. |
+| Android browser install | Removed the web manifests from `/app/` and `/dairy/` | Android users get the APKs, so Chrome no longer offers to install a browser copy. |
+

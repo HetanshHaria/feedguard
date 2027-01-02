@@ -6,9 +6,9 @@
 <title>FeedGuard</title>
 <meta name="description" content="See which cattle-feed sack to use first.">
 <link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/assets/app-icon-180.png">
-<link rel="manifest" href="/app/manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
+<script src="/assets/gate.js"></script>
 <script src="/assets/theme.js"></script>
 <script src="/assets/i18n.js"></script>
 <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
@@ -19,6 +19,6 @@
 <div id="root"><div class="wait"><span class="spin"></span></div></div>
 <noscript>FeedGuard needs JavaScript.</noscript>
 <script defer src="/vendor/leaflet/leaflet.js"></script>
-<script type="module" src="/app/app.js"></script>
+<script type="module">if (!window.__fgGated) import("/app/app.js");</script>
 </body>
 </html>

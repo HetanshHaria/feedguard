@@ -1,0 +1,101 @@
+/* FeedGuard website: the BerryTwin look (calm slate neutrals, one green accent, soft light in the
+   hero, cards with thin borders, gentle motion). Loaded after fg.css on the public pages only;
+   the apps keep fg.css alone. Motion lives in /assets/motion.js and respects "reduce motion". */
+html.fgw:not([data-theme=dark]){
+  --ink:#0f172a; --text:#334155; --muted:#5b6678; --line:#e2e8f0; --line-2:#f1f5f9; --line-3:#cbd5e1;
+  --bg:#f8fafc; --surface:#ffffff; --acc:#14532d; --acc-h:#0f3f22; --acc-s:#f0fdf4; --acc-b:#bbf7d0;
+  --nav-bg:rgba(255,255,255,.86); --hero-top:#ffffff;
+  --glow-a:rgba(22,163,74,.16); --glow-b:rgba(225,147,25,.14); --glow-c:rgba(37,99,235,.08); --dots:rgba(15,23,42,.07);
+}
+html.fgw[data-theme=dark]{ --nav-bg:rgba(11,18,32,.86); --glow-a:rgba(34,197,94,.14); --glow-b:rgba(225,147,25,.12); --glow-c:rgba(59,130,246,.10); --dots:rgba(226,232,240,.06) }
+.fgw{--r-lg:16px}
+
+/* type */
+.fgw h1,.fgw h2,.fgw h3{font-family:var(--font)}
+.fgw .w-sec>.wrap>h2,.fgw .w-col h2{font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.fgw .w-page h1{font-size:clamp(34px,4.6vw,52px);font-weight:700;letter-spacing:-.035em}
+.fgw .w-lead{color:var(--text)}
+
+/* eyebrow pill */
+.w-pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;line-height:1;padding:8px 12px;border-radius:99px;background:var(--acc-s);color:var(--acc);border:1px solid var(--acc-b);margin-bottom:18px}
+.w-pill:before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a;animation:fgpulse 1.8s ease-in-out infinite}
+html.fgw[data-theme=dark] .w-pill{background:rgba(34,197,94,.12);color:#bbf7d0;border-color:rgba(34,197,94,.35)}
+@keyframes fgpulse{50%{opacity:.35}}
+
+/* navigation */
+.fgw .w-nav{background:var(--nav-bg);backdrop-filter:saturate(180%) blur(10px);-webkit-backdrop-filter:saturate(180%) blur(10px)}
+.fgw .w-nav nav a:not(.btn){font-weight:500;color:var(--text)} .fgw .w-nav nav a:not(.btn):hover{color:var(--ink);text-decoration:none}
+
+/* buttons: green, softly rounded, a light sweep on hover */
+.fgw .btn{border-radius:10px;font-weight:600;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.08);transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
+.fgw .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px -8px rgba(15,23,42,.35)}
+.fgw .btn:not(.ghost):not(.danger):after{content:"";display:block!important;position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-18deg);transition:left .6s}
+.fgw .btn:not(.ghost):not(.danger):hover:after{left:130%}
+.fgw .btn.ink,.fgw .w-dark .btn{background:var(--acc);border-color:var(--acc);color:#fff!important} .fgw .btn.ink:hover,.fgw .w-dark .btn:hover{background:var(--acc-h);border-color:var(--acc-h)}
+html.fgw[data-theme=dark] .btn.ink,html.fgw[data-theme=dark] .w-dark .btn{background:#22c55e;border-color:#22c55e;color:#04210f!important}
+.fgw .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line-3)} .fgw .btn.ghost:hover{background:var(--bg);color:var(--ink)}
+
+/* hero: light, with drifting colour and a dot grid (see motion.js) */
+.fgw .w-hero{background:linear-gradient(180deg,var(--hero-top) 0,var(--bg) 100%);color:var(--text);padding:76px 0 72px;border-bottom:1px solid var(--line);overflow:hidden;isolation:isolate}
+.fgw .w-hero:after{display:none}
+.fgw .w-hero>.wrap{position:relative;z-index:1}
+.fgw .w-hero h1{color:var(--ink);font-weight:750;font-size:clamp(38px,4.8vw,58px);line-height:1.04;letter-spacing:-.04em}
+.fgw .w-hero p{color:var(--text)}
+.fgw .w-hero .btn.ghost{background:var(--surface);border:1px solid var(--line-3);color:var(--ink)} .fgw .w-hero .btn.ghost:hover{background:var(--bg)}
+.fgw .w-hero .btn:focus-visible{outline-color:var(--acc)}
+.fgw .w-hero .sack{filter:drop-shadow(0 24px 30px rgba(15,23,42,.16))}
+.fgw .w-try{border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 20px 50px -20px rgba(15,23,42,.35);padding:22px}
+.bg-fx{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg-fx i{position:absolute;border-radius:50%;filter:blur(60px);will-change:transform}
+.bg-fx i:nth-child(1){width:520px;height:520px;background:var(--glow-a);top:-180px;right:-120px;animation:fgdrift1 22s ease-in-out infinite alternate}
+.bg-fx i:nth-child(2){width:440px;height:440px;background:var(--glow-b);bottom:-200px;left:-120px;animation:fgdrift2 26s ease-in-out infinite alternate}
+.bg-fx i:nth-child(3){width:300px;height:300px;background:var(--glow-c);top:30%;left:42%;animation:fgdrift3 30s ease-in-out infinite alternate}
+.bg-fx b{position:absolute;inset:-40px;background-image:radial-gradient(var(--dots) 1.2px,transparent 1.3px);background-size:24px 24px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 30%,transparent 75%);animation:fgdots 40s linear infinite}
+@keyframes fgdrift1{to{transform:translate(-160px,120px) scale(1.15)}}
+@keyframes fgdrift2{to{transform:translate(180px,-90px) scale(1.1)}}
+@keyframes fgdrift3{0%{transform:translate(0,0)}50%{transform:translate(-120px,60px) scale(1.2)}100%{transform:translate(80px,-40px)}}
+@keyframes fgdots{to{transform:translate(24px,24px)}}
+.fg-float{animation:fgfloat 9s ease-in-out infinite} @keyframes fgfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* inner page tops get the same soft light */
+.fgw .w-page{position:relative;isolation:isolate}
+.fgw .w-page>.bg-fx{height:420px;bottom:auto}
+.fgw .w-page>.wrap{position:relative;z-index:1}
+
+/* sections */
+.fgw .w-sec{padding:96px 0}
+@media(max-width:900px){.fgw .w-sec{padding:64px 0}}
+.fgw .w-list{display:grid;gap:12px} .fgw .w-list li,.fgw .w-list li:last-child{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:18px 20px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.fgw .w-dark{background:linear-gradient(180deg,var(--surface),var(--bg));color:var(--text);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+html.fgw .w-dark h2,html.fgw .w-dark b{color:var(--ink)!important}
+.fgw .w-dark .w-list li{border-color:var(--line)}
+.fgw .w-lights{border-radius:var(--r-lg);display:grid;gap:10px;overflow:visible} .fgw .w-lights>div{border-radius:12px;box-shadow:0 8px 24px -16px rgba(15,23,42,.45)}
+.fgw .w-q{border:1px solid var(--line-3);border-radius:28px;box-shadow:0 24px 60px -28px rgba(15,23,42,.45);background:var(--surface)}
+.fgw .w-tag{border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:0 20px 50px -24px rgba(15,23,42,.35)} .fgw .w-tag strong{color:var(--acc)}
+html.fgw[data-theme=dark] .w-tag strong{color:#4ade80}
+.fgw .w-team{list-style:none;padding:0!important;margin:0 0 28px;display:flex;flex-wrap:wrap;gap:10px}
+.fgw .w-team li{background:var(--acc-s);border:1px solid var(--acc-b);color:var(--ink);border-radius:99px;padding:9px 16px;font-weight:600;font-size:16px}
+html.fgw[data-theme=dark] .w-team li{background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35)}
+.fgw form[data-support]{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.fgw .w-faq details,.fgw .w-faq details:last-of-type{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 18px;margin-bottom:10px}
+.fgw .w-tbl{background:var(--surface);border:1px solid var(--line);border-radius:12px;border-collapse:separate;border-spacing:0;overflow:hidden} .fgw .w-tbl th,.fgw .w-tbl td{padding:16px 18px} .fgw .w-tbl tr:first-child th,.fgw .w-tbl tr:first-child td{border-top:0}
+.fgw .w-page .txt>div,.fgw .w-page .w-two>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.fgw .w-foot{background:var(--surface);border-top:1px solid var(--line)}
+.fgw .card{border-radius:12px}
+
+/* cards follow the cursor with a soft light and lift a little (motion.js adds .fg-glow) */
+.fg-glow{position:relative;transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+.fg-glow:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),var(--glow-a),transparent 60%)}
+.fg-glow:hover{transform:translateY(-3px);box-shadow:0 14px 34px -16px rgba(15,23,42,.3)!important}
+.fg-glow:hover:before{opacity:1}
+
+/* reveal on scroll (only when JavaScript runs) */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 70ms)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .bg-fx i,.bg-fx b,.fg-float,.w-pill:before{animation:none!important}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .fgw .btn:hover,.fg-glow:hover{transform:none}
+}

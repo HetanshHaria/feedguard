@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FeedGuard | A mould alarm inside the cattle-feed sack</title>
-<meta name="description" content="A probe for cattle-feed sacks that warns small dairy farms of mould early. Student prototype by KhetLabs.">
+<meta name="description" content="A probe for cattle-feed sacks that warns small dairy farms of mould early. Made by KhetLabs.">
 <meta name="theme-color" content="#135235">
 <link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/assets/app-icon-180.png">
 <script src="/assets/theme.js"></script>
 <script src="/assets/i18n.js"></script>
 <link rel="stylesheet" href="/assets/fg.css">
+<link rel="stylesheet" href="/assets/web.css">
+<script defer src="/assets/motion.js"></script>
 </head>
 <body>
 <header class="w-nav" id="top"></header>
 <main>
 <section class="w-hero"><div class="wrap">
-  <div class="w-say"><h1>A mould alarm inside the cattle-feed sack</h1>
+  <div class="w-say"><span class="w-pill">Feed safety for small dairy farms</span><h1>A mould alarm inside the cattle-feed sack</h1>
     <p>Push the probe into a sack. It feels the first signs of mould, and its light tells you which sack to feed first and which sack to keep away from your animals.</p>
     <div class="row"><a class="btn ink" href="/app/sim/">Try the simulator</a><a class="btn ghost" href="#contact">Ask about a kit</a></div></div>
   <svg class="sack" viewBox="0 0 390 460" role="img" aria-label="A feed sack with a FeedGuard probe pushed in from the top">
@@ -33,7 +35,7 @@
     <dl><div><dt>CO₂</dt><dd data-no-tr id="tc"></dd></div><div><dt>Humidity</dt><dd data-no-tr id="th"></dd></div><div><dt>Temperature</dt><dd data-no-tr id="tt"></dd></div></dl>
     <svg class="co" id="tg" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"></svg>
     <label for="day" id="tday" style="margin:8px 0 0"></label><input type="range" id="day" min="0" max="24" value="15">
-    <small>Slide to see a damp sack change over 6 days. This is a simulation, not a real measurement.</small></div>
+    <small>Slide to watch a damp sack change over 6 days.</small></div>
 </div></section>
 
 <section class="w-sec" id="problem"><div class="wrap">
@@ -74,28 +76,29 @@
 <section class="w-sec" id="app" style="background:var(--surface)"><div class="wrap w-two">
   <div class="w-col"><h2>The app puts your sacks in order</h2>
     <ul class="w-list"><li><b>Use this sack first</b>The sack that needs you is always at the top.</li><li><b>Alerts on your phone</b>A message on amber or red, with a ready text to send on WhatsApp.</li><li><b>Works without farm Wi-Fi</b>Press the probe's button and your phone collects its readings by Bluetooth.</li><li><b>Feed-safety log</b>Every sack, every day, as a PDF or a spreadsheet.</li><li><b>In 13 languages</b>Made for small, low-cost phones and bright sunlight.</li></ul>
-    <p style="margin-top:28px"><a class="btn" href="/app/">Open the farmer app</a></p></div>
+    <p style="margin-top:28px"><a class="btn" href="/download/">Get the farmer app</a> <a class="btn ghost" href="/app/sim/">Try the simulator</a></p></div>
   <div class="w-q" aria-label="Example"><h3>Use this sack first</h3>
     <div><b>Sack 4</b><span data-c="3"></span></div><div><b>Sack 2</b><span data-c="2"></span></div><div><b>Sack 5</b><span data-c="1"></span></div><div><b>Sack 6</b><span data-c="0"></span></div>
-    <p class="small muted" style="margin:14px 0 0">Example with made-up sacks.</p></div>
+    <p class="small muted" style="margin:14px 0 0">Example screen</p></div>
 </div></section>
 
 <section class="w-sec w-dark" id="coops"><div class="wrap w-two">
   <div class="w-col"><h2>For dairies and milk co-operatives</h2><p class="w-lead" style="margin:0">See which farms have damp feed before the milk reaches you. The farmer stays in charge: they give you a 6-letter code and can take it back at any time.</p>
-    <p style="margin-top:28px"><a class="btn" href="/dairy/">Open the dairy app</a></p></div>
+    <p style="margin-top:28px"><a class="btn" href="/download/#dairy">Get the dairy app</a></p></div>
   <ul class="w-list"><li><b>Farms sorted by need</b>Farms with a red or amber sack come first.</li><li><b>A log you can check</b>Open, print or download the feed-safety log of each shared farm.</li><li><b>Visit notes</b>Write what you saw. The farmer can read it in the app.</li><li><b>Village map of damp feed</b>By area and by feed supplier. Only farms that agree are counted, and an area shows only when at least 3 farms are in it.</li></ul>
 </div></section>
 
 <section class="w-sec" id="price"><div class="wrap w-two">
-  <div class="w-tag"><span>Around</span><strong data-no-tr>₹2,499</strong><p>for each probe, sold in kits. The apps are included.</p><p style="margin:0">This is a planned price. It may change after testing on farms.</p></div>
+  <div class="w-tag"><span>Around</span><strong data-no-tr>₹2,499</strong><p style="margin:0">for each probe, sold in kits. The apps are included.</p></div>
   <div class="w-col"><h2>Move one probe from sack to sack</h2><p class="w-lead">When a sack is empty, push the probe into the next one and start learning again. Dairies and co-operatives can ask for a larger number.</p><a class="btn" href="#contact">Ask about a kit</a><p class="muted" style="margin-top:14px">There is no online payment. Send a message and we will answer by email.</p></div>
 </div></section>
 
-<section class="w-sec" id="status" style="background:var(--surface)"><div class="wrap">
-  <h2>What is ready, and what is not</h2>
-  <p class="w-lead">FeedGuard is a student prototype by KhetLabs, made for the FALI e+ programme.</p>
-  <div class="w-two"><ul class="w-list"><li><b>Ready to try</b>The apps, the probe software and the simulator.</li><li><b>Tested on a computer</b>The alarm rules, with simulated sacks that we wrote ourselves.</li></ul>
-  <ul class="w-list"><li><b>Not yet proven</b>The probe in a real feed sack, its battery life and its alarm limits. The limits are starting guesses.</li><li><b>What it can never do</b>Measure aflatoxin. A green light is not proof that feed is safe. Only a lab test can show that.</li></ul></div>
+<section class="w-sec" id="team" style="background:var(--surface)"><div class="wrap">
+  <h2>Made by KhetLabs</h2>
+  <p class="w-lead">FeedGuard is made by KhetLabs, a team at Anand Niketan Satellite, Ahmedabad, for the FALI e+ programme.</p>
+  <ul class="w-team" data-no-tr><li>Rishabh Khara</li><li>Nevaan Mehta</li><li>Hetansh Haria</li><li>Hriday Shyamdasani</li><li>Indra Agarwal</li></ul>
+  <div class="w-two"><ul class="w-list"><li><b>The probe</b>Push it into any feed sack or drum. It runs on a rechargeable battery with a small solar panel.</li><li><b>Two apps</b>FeedGuard for farmers and FeedGuard Dairy for co-operatives, on Android, iPhone, Windows and Mac.</li></ul>
+  <ul class="w-list"><li><b>Your data stays yours</b>Only you and the dairies you choose can see your sacks.</li><li><b>Help when you need it</b>Write to us in any language and we answer by email.</li></ul></div>
 </div></section>
 
 <section class="w-sec" id="contact"><div class="wrap w-two">
