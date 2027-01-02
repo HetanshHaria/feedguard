@@ -1,7 +1,7 @@
 {
   "name": "feedguard-desktop",
   "productName": "FeedGuard",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "FeedGuard for Windows and macOS: watch your cattle-feed sacks, with developer tools",
   "author": "KhetLabs",
   "main": "main.js",

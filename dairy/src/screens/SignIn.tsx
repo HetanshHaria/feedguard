@@ -21,7 +21,7 @@ export default function SignIn({ onDone, onHelp }: { onDone: () => void; onHelp:
       <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={{ flex: 1 }}>
         <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
           <View style={{ flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 20 }}>
-            <Image source={require("../../assets/icon.png")} style={{ width: 52, height: 52, borderRadius: 12 }} /><T h>FeedGuard Dairy</T>
+            <Image source={require("../../assets/icon.png")} style={{ width: 52, height: 52, borderRadius: 10 }} /><T h>FeedGuard Dairy</T>
           </View>
           <LangPicker />
           <T h style={{ marginTop: 20 }}>{t("signT")}</T>
@@ -32,7 +32,7 @@ export default function SignIn({ onDone, onHelp }: { onDone: () => void; onHelp:
           </> : <>
             <T style={{ marginTop: 6 }}>{t("codeSent", { email: mail })}</T>
             <Input label={t("code6")} value={code} onChangeText={v => setCode(v.replace(/\D/g, "").slice(0, 6))} keyboardType="number-pad" autoComplete="one-time-code" textContentType="oneTimeCode"
-              style={{ fontSize: 30, letterSpacing: 8, textAlign: "center" }} />
+              style={{ fontSize: 24, letterSpacing: 8, textAlign: "center" }} />
             {sent.isNew && <>
               <Input label={t("yourName")} value={name} onChangeText={setName} maxLength={60} autoComplete="name" />
               <Input label={t("yourDairy")} value={org} onChangeText={setOrg} maxLength={80} />

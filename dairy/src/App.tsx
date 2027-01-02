@@ -64,7 +64,7 @@ function Main() {
             <Pressable key={k} onPress={() => { if (k === tab) { setFarm(null); setLog(null); } setTab(k); }} accessibilityRole="tab" accessibilityState={{ selected: k === tab }}
               style={{ flex: 1, minHeight: 64, alignItems: "center", justifyContent: "center", gap: 3, borderTopWidth: 3, borderColor: k === tab ? C.acc : "transparent" }}>
               <Icon name={icon} size={26} color={k === tab ? C.acc : C.muted} />
-              <Text numberOfLines={1} style={{ fontSize: 16, fontWeight: "600", color: k === tab ? C.acc : C.muted }}>{t(k)}</Text>
+              <Text numberOfLines={1} style={{ fontSize: 15, fontWeight: "600", color: k === tab ? C.acc : C.muted }}>{t(k)}</Text>
             </Pressable>))}
         </View>
       </SafeAreaView>)}

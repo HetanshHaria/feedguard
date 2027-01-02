@@ -36,7 +36,7 @@ const config: ExpoConfig = {
   },
   android: {
     package: "in.khetlabs.feedguard",
-    versionCode: 1,
+    versionCode: 2,
     adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundImage: "./assets/adaptive-icon-bg.png" },
     googleServicesFile: existsSync(GOOGLE) ? GOOGLE : undefined,
     permissions: ["android.permission.BLUETOOTH_CONNECT", "android.permission.POST_NOTIFICATIONS"],   // BLUETOOTH_SCAN comes from the plugin below

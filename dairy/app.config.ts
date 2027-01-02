@@ -32,7 +32,7 @@ const config: ExpoConfig = {
   },
   android: {
     package: "in.khetlabs.feedguard.dairy",
-    versionCode: 1,
+    versionCode: 2,
     adaptiveIcon: { foregroundImage: "./assets/adaptive-icon.png", backgroundImage: "./assets/adaptive-icon-bg.png" },
     permissions: [],          // only the internet, which every app gets
     blockedPermissions: ["android.permission.READ_EXTERNAL_STORAGE", "android.permission.WRITE_EXTERNAL_STORAGE", "android.permission.SYSTEM_ALERT_WINDOW", "android.permission.VIBRATE"]

@@ -28,7 +28,7 @@ export function StateChip({ state, size = 26 }: { state: State; size?: number })
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 8, flexShrink: 1 }}>
       <StateIcon state={state} size={size} />
-      <Text style={{ fontSize: size > 26 ? 22 : 18, fontWeight: "700", color: C.state[state ?? "n"], flexShrink: 1 }}>{t(stateWord(state))}</Text>
+      <Text style={{ fontSize: size > 26 ? 18 : 15, fontWeight: "600", color: C.state[state ?? "n"], flexShrink: 1 }}>{t(stateWord(state))}</Text>
     </View>
   );
 }
@@ -50,7 +50,7 @@ export function LangPicker() {
           <ScrollView>{LANGS.map(([code, label]) => (
             <Pressable key={code} style={({ pressed }) => [s.row, (pressed || code === lang) && { backgroundColor: C.soft }]} onPress={() => { setLang(code); setOpen(false); }}
               accessibilityRole="button" accessibilityState={{ selected: code === lang }}>
-              <Text style={[s.rowT, code === lang && { color: C.acc, fontWeight: "700" }]}>{label}</Text>
+              <Text style={[s.rowT, code === lang && { color: C.acc, fontWeight: "600" }]}>{label}</Text>
               {code === lang && <Icon name="check" size={24} color={C.acc} />}
             </Pressable>))}</ScrollView>
         </View>
@@ -62,12 +62,12 @@ export function LangPicker() {
 const make = (C: Palette) => StyleSheet.create({
   btn: { minHeight: 54, borderRadius: 10, paddingHorizontal: 18, paddingVertical: 8, marginVertical: 6, flexDirection: "row", gap: 10, alignItems: "center", justifyContent: "center" },
   ghost: { backgroundColor: C.card, borderWidth: 1, borderColor: C.line },
-  btnT: { fontSize: 18, fontWeight: "600", flexShrink: 1, textAlign: "center" },
+  btnT: { fontSize: 16, fontWeight: "600", flexShrink: 1, textAlign: "center" },
   lang: { flexDirection: "row", alignItems: "center", alignSelf: "center", gap: 8, minHeight: 48, paddingHorizontal: 16, borderRadius: 24, borderWidth: 1, borderColor: C.line, backgroundColor: C.card },
-  langT: { fontSize: 18, fontWeight: "600", color: C.ink },
+  langT: { fontSize: 16, fontWeight: "600", color: C.ink },
   shade: { flex: 1, backgroundColor: "rgba(0,0,0,0.5)", justifyContent: "center", padding: 24 },
-  sheet: { backgroundColor: C.card, borderRadius: 12, maxHeight: "85%", overflow: "hidden" },
-  sheetH: { fontSize: 20, fontWeight: "700", color: C.ink, padding: 18 },
+  sheet: { backgroundColor: C.card, borderRadius: 10, maxHeight: "85%", overflow: "hidden" },
+  sheetH: { fontSize: 17, fontWeight: "600", color: C.ink, padding: 18 },
   row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 54, paddingHorizontal: 20, borderTopWidth: 1, borderColor: C.line2 },
-  rowT: { fontSize: 20, color: C.ink }
+  rowT: { fontSize: 17, color: C.ink }
 });

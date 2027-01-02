@@ -120,8 +120,8 @@ function Main() {
   if (failed) return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg, justifyContent: "center", padding: 24 }}>
       <View style={{ alignItems: "center" }}><Icon name="wifi-off" size={64} color={C.acc} /></View>
-      <Text style={[{ fontSize: 26, fontWeight: "700", color: C.ink, marginTop: 16 }, dir]}>{t("offlineT")}</Text>
-      <Text style={[{ fontSize: 19, lineHeight: 29, color: C.text, marginVertical: 12 }, dir]}>{t("offlineB")}</Text>
+      <Text style={[{ fontSize: 21, fontWeight: "600", color: C.ink, marginTop: 16 }, dir]}>{t("offlineT")}</Text>
+      <Text style={[{ fontSize: 16, lineHeight: 25, color: C.text, marginVertical: 12 }, dir]}>{t("offlineB")}</Text>
       <Btn icon="refresh" title={t("tryAgain")} onPress={() => setFailed(false)} />
       <Btn ghost icon="help" title={t("howTo")} onPress={() => setSeen(false)} />
       <View style={{ marginTop: 14 }}><LangPicker /></View>

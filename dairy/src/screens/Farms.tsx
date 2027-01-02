@@ -28,7 +28,7 @@ export default function Farms({ open }: { open: (code: string, name: string) => 
         <Card>
           {farms?.length === 0 && <T h>{t("noFarms")}</T>}
           <T>{t("joinHelp")}</T>
-          <Input label={t("joinFarm")} value={code} onChangeText={type} autoCapitalize="characters" autoCorrect={false} autoComplete="off" placeholder="ABC234" style={{ fontSize: 30, letterSpacing: 8, textAlign: "center" }} />
+          <Input label={t("joinFarm")} value={code} onChangeText={type} autoCapitalize="characters" autoCorrect={false} autoComplete="off" placeholder="ABC234" style={{ fontSize: 24, letterSpacing: 8, textAlign: "center" }} />
           {err && <Warn>{t(err)}</Warn>}
           <Btn title={t("join")} busy={busy} disabled={code.length !== 6} onPress={join} style={{ marginTop: 14 }} />
           {adding && <Btn ghost title={t("cancel")} onPress={() => { setAdding(false); setErr(null); }} />}
@@ -39,7 +39,7 @@ export default function Farms({ open }: { open: (code: string, name: string) => 
           <View style={{ flexDirection: "row", alignItems: "center" }}>
             <View style={{ flex: 1 }}><StateChip state={worst(f.counts)} /></View><Icon name="chevron-right" size={26} color={C.muted} />
           </View>
-          <T b style={{ fontSize: 20, lineHeight: 29, marginTop: 6 }}>{f.farm}</T>
+          <T b style={{ fontSize: 17, lineHeight: 25, marginTop: 6 }}>{f.farm}</T>
           {!!f.village && <T>{f.village}</T>}
           <Counts list={[[3, f.counts.red], [2, f.counts.amber], [1, f.counts.green], [0, f.counts.learning]]} />
           {f.offline > 0 && <T muted style={{ marginTop: 6 }}>{t("probesOff", { n: f.offline })}</T>}

@@ -79,17 +79,34 @@ const dayKey = t => new Date(t * 1000).toISOString().slice(0, 10).replace(/-/g, 
 
 class MailError extends Error { constructor(msg, code) { super(msg); this.code = code; } }
 
+/* KhetLabs email layout v1.0 — the same in BerryTwin and FeedGuard; only MAIL_BRAND differs.
+   Plain white card on a light slate page, logo header with a thin accent rule, company footer.
+   Inline styles only, tables for layout, so Gmail, Outlook and phone mail apps show it the same. */
+const MAIL_BRAND = { name: "FeedGuard", accent: "#166534", site: "https://feedguard-khetlabs.netlify.app", tagline: "Early mould warning for stored cattle feed" };
+const MAIL = { page: "#f1f5f9", card: "#ffffff", line: "#e2e8f0", ink: "#0f172a", text: "#334155", muted: "#64748b", soft: "#f8fafc" };
+/** A call-to-action button for email bodies. kind "secondary" is an outline button. */
+function mailButton(href, label, kind = "primary") {
+  const p = kind === "primary";
+  return `<a href="${esc(href)}" style="display:inline-block;background:${p ? MAIL_BRAND.accent : "#ffffff"};color:${p ? "#ffffff" : MAIL.ink};border:1px solid ${p ? MAIL_BRAND.accent : "#cbd5e1"};padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px">${esc(label)}</a>`;
+}
+/** A quoted block (a customer's message, a note). */
+const mailQuote = html => `<div style="white-space:pre-wrap;background:${MAIL.soft};border:1px solid ${MAIL.line};border-left:3px solid ${MAIL_BRAND.accent};padding:12px 14px;border-radius:6px;margin:12px 0;color:${MAIL.text}">${html}</div>`;
+
 function mailShell(title, bodyHtml) {
-  return `<!doctype html><html><body style="margin:0;background:#f7f8f4;font-family:Segoe UI,Arial,sans-serif">
-<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:28px 12px">
-<table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #f2dfb8">
-<tr><td align="left" style="background:#ffffff;padding:20px 26px 16px;border-bottom:4px solid #135235"><a href="https://feedguard-khetlabs.netlify.app" style="text-decoration:none"><img src="https://feedguard-khetlabs.netlify.app/assets/email-logo.png" width="200" height="54" alt="FeedGuard" style="display:block;border:0;outline:none;width:200px;height:auto;max-width:200px;font-family:Segoe UI,Arial,sans-serif;font-size:22px;font-weight:700;color:#135235"></a></td></tr>
-<tr><td style="padding:26px;color:#241c0e;font-size:15px;line-height:1.55">
-<h1 style="font-size:21px;margin:0 0 12px">${esc(title)}</h1>${bodyHtml}</td></tr>
-<tr><td style="padding:16px 26px;background:#fff8e1;color:#7a6a48;font-size:12px">
-FeedGuard by KhetLabs · A mould alarm inside the cattle-feed sack · Ahmedabad, India<br>
-You received this because this address was used with FeedGuard.</td></tr>
-</table></td></tr></table></body></html>`;
+  const B = MAIL_BRAND, F = "Inter,Segoe UI,Helvetica,Arial,sans-serif";
+  return `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><style>a{color:${B.accent}}</style></head>
+<body style="margin:0;padding:0;background:${MAIL.page};font-family:${F};-webkit-text-size-adjust:100%">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${MAIL.page}"><tr><td align="center" style="padding:32px 12px">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:${MAIL.card};border:1px solid ${MAIL.line};border-radius:10px;border-top:3px solid ${B.accent}">
+<tr><td style="padding:22px 28px 18px;border-bottom:1px solid ${MAIL.line}"><a href="${B.site}" style="text-decoration:none"><img src="${B.site}/assets/email-logo.png" width="150" alt="${B.name}" style="display:block;border:0;outline:none;width:150px;height:auto;max-width:150px;font-family:${F};font-size:18px;font-weight:700;color:${B.accent}"></a></td></tr>
+<tr><td style="padding:26px 28px 28px;color:${MAIL.text};font-size:15px;line-height:1.6">
+<h1 style="font-size:19px;line-height:1.3;font-weight:600;color:${MAIL.ink};margin:0 0 14px">${esc(title)}</h1>${bodyHtml}</td></tr>
+</table>
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px"><tr><td style="padding:18px 28px;color:${MAIL.muted};font-size:12px;line-height:1.6">
+<b style="color:${MAIL.text}">${B.name}</b> · ${B.tagline}<br>
+KhetLabs · Anand Niketan Satellite, Ahmedabad, India · <a href="${B.site}" style="color:${MAIL.muted}">${B.site.replace("https://", "")}</a><br>
+You received this because this address was used with ${B.name}.</td></tr></table>
+</td></tr></table></body></html>`;
 }
 
 async function sendMail({ to, subject, html, text, replyTo }) {
@@ -167,7 +184,7 @@ async function authRequest(body, req, forAdmin) {
   const html = mailShell(forAdmin ? "Your admin sign-in code" : "Your FeedGuard sign-in code", `
 <p>${first ? "Hi " + esc(first) + "," : "Hello,"}</p>
 <p>Use this code to sign in${forAdmin ? " to the FeedGuard admin portal" : ""}:</p>
-<p style="font-size:34px;letter-spacing:8px;font-weight:800;color:#182D42;margin:18px 0">${code}</p>
+<p style="font:600 30px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:8px;color:#0f172a;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px 0;text-align:center;margin:18px 0">${code}</p>
 <p>It works once and expires in 10 minutes. If you did not ask for it, you can ignore this email.</p>`);
   try {
     await sendMail({ to: email, subject: `${code} is your FeedGuard ${forAdmin ? "admin " : ""}code`, html,
@@ -443,7 +460,7 @@ async function raiseAlert(me, s, dev) {
   if (st.alert_email !== false) {
     try {
       await sendMail({ to: me.email, subject: `FeedGuard: ${s.name}: ${w.title[s.state]}`, text: shareText(s, lang),
-        html: mailShell(w.title[s.state], `<p style="font-size:17px"><b>${esc(s.name)}</b>${s.place ? " · " + esc(s.place) : ""}</p><p style="font-size:16px;padding:12px;border-radius:8px;background:${level === "red" ? "#fdecea" : "#fff8e1"}">${esc(w.advice[s.state])}</p>
+        html: mailShell(w.title[s.state], `<p style="font-size:16px;margin:0 0 10px"><b style="color:#0f172a">${esc(s.name)}</b>${s.place ? " · " + esc(s.place) : ""}</p><p style="font-size:15px;padding:12px 14px;border-radius:6px;background:#f8fafc;border:1px solid #e2e8f0;border-left:3px solid ${level === "red" ? "#b91c1c" : "#d97706"};color:#0f172a">${esc(w.advice[s.state])}</p>
 <p style="color:#6b5b3e">CO₂ ${s.last?.[1] ?? "–"} ppm · ${s.last?.[2] ?? "–"}% RH · ${s.last?.[3] ?? "–"} °C</p><p><a href="${SITE}/app/#/sack/${s.id}">FeedGuard →</a></p>`) });
     } catch (e) { console.log("alert mail:", e.message); }   // the alert is stored either way
   }
@@ -723,11 +740,11 @@ async function route(req, url, path, method, body, context) {
     if (owner) {
       try { await sendMail({ to: owner, replyTo: email, subject: `[FeedGuard ${id}] ${topic} — ${name || email}`,
         html: mailShell("New support message", `<p><b>From:</b> ${esc(name)} &lt;${esc(email)}&gt;<br><b>Topic:</b> ${esc(topic)}<br><b>Ticket:</b> ${id}</p>
-<div style="white-space:pre-wrap;background:#fff8e1;padding:12px;border-radius:8px">${esc(message)}</div>`) }); forwarded = true; } catch {}
+${mailQuote(esc(message))}`) }); forwarded = true; } catch {}
     }
     try { await sendMail({ to: email, subject: `We got your message (${id})`,
       html: mailShell("Thanks — we've got your message", `<p>Hi ${esc(name || "there")},</p><p>Your ticket number is <b>${id}</b>. We usually reply within one working day.</p>
-<div style="white-space:pre-wrap;background:#fff8e1;padding:12px;border-radius:8px">${esc(message)}</div>`) }); acked = true; } catch {}
+${mailQuote(esc(message))}`) }); acked = true; } catch {}
     return json(200, { ok: true, ticket: id, forwarded, acked });
   }
 
@@ -1241,15 +1258,15 @@ async function adminRoute(req, url, path, method, body) {
     }
     const first = name ? esc(name.split(" ")[0]) : "there";
     const appPart = kind !== "admin" ? `<p><b>Get the FeedGuard app</b> for Windows, Mac, Android or iPhone, then sign in with this email address (${esc(email)}) — we'll email you a 6-digit code each time.</p>
-<p><a href="https://feedguard-khetlabs.netlify.app/download/" style="display:inline-block;background:#182D42;color:#fff;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700">Download FeedGuard</a></p>
-${kitCode ? `<p>Your kit activation code (Account → Activate kit):</p><p style="font-size:22px;font-weight:800;letter-spacing:3px;color:#182D42">${kitCode}</p>` : ""}
+<p>${mailButton("https://feedguard-khetlabs.netlify.app/download/", "Download FeedGuard", "primary")}</p>
+${kitCode ? `<p>Your kit activation code (Account → Activate kit):</p><p style="font:600 20px ui-monospace,Menlo,Consolas,monospace;letter-spacing:3px;color:#0f172a">${kitCode}</p>` : ""}
 <p>New to FeedGuard? <a href="https://feedguard-khetlabs.netlify.app/app/sim/">See the live simulation</a> or watch the <a href="https://feedguard-khetlabs.netlify.app/media/feedguard-setup.mp4">setup video</a>.</p>` : "";
     const adminPart = kind !== "app" ? `<p><b>You've been made a FeedGuard administrator.</b> Open the admin portal and sign in with this email address (${esc(email)}):</p>
-<p><a href="https://feedguard-khetlabs.netlify.app/admin/" style="display:inline-block;background:#2e7d32;color:#fff;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:700">Open the admin portal</a></p>` : "";
+<p>${mailButton("https://feedguard-khetlabs.netlify.app/admin/", "Open the admin portal", "secondary")}</p>` : "";
     try {
       await sendMail({ to: email, replyTo: who, subject: kind === "app" ? "You're invited to FeedGuard" : kind === "admin" ? "You're invited to the FeedGuard admin portal" : "You're invited to FeedGuard and its admin portal",
         html: mailShell("You're invited to FeedGuard", `<p>Hi ${first},</p><p>${esc(who)} invited you to FeedGuard — a probe for cattle-feed sacks that warns you before mouldy feed reaches your animals.</p>
-${note ? `<div style="white-space:pre-wrap;background:#fff8e1;padding:12px;border-radius:8px;margin:12px 0">${esc(note)}</div>` : ""}${appPart}${adminPart}`) });
+${note ? `${mailQuote(esc(note))}` : ""}${appPart}${adminPart}`) });
     } catch (e) { return json(502, { error: "Could not send the invite: " + e.message }); }
     const id = Date.now().toString(36) + rand(3);
     const rec = { id, email, name, kind, kit: kitCode ? kitCode.slice(0, 7) + "-…" : null, t: now(), by: who, sends: 1 };

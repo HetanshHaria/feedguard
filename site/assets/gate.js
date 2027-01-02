@@ -37,6 +37,7 @@
 
   function paint() {
     var css = document.createElement("link"); css.rel = "stylesheet"; css.href = "/assets/web.css"; document.head.appendChild(css);
+    var kl = document.createElement("link"); kl.rel = "stylesheet"; kl.href = "/assets/khetlabs.css"; document.head.appendChild(kl);
     document.documentElement.classList.add("fgw");
     var root = document.getElementById("root") || document.body;
     document.title = name;
