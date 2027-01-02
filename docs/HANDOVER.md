@@ -11,7 +11,7 @@ No secrets, personal emails or names belong in this file: the repository is publ
 | Code | https://github.com/HetanshHaria/feedguard |
 | Website and server code host | GitHub Pages of this repo (source: GitHub Actions) |
 | Android, Windows and Mac downloads | GitHub release `v1.0.0` |
-| Expo, Google Drive, Brevo, FeedGuard Gmail | not made yet |
+| Expo, Google Drive, Brevo | not made yet |
 
 ## Done and tested (on computers only)
 - Server: 82 API checks (`SLOW=1 test/run.sh`), on a local copy with fake email and push.
@@ -30,7 +30,7 @@ No secrets, personal emails or names belong in this file: the repository is publ
 - Admin portal, desktop developer tools and legal texts are in English only.
 
 ## Next steps, in order
-1. An adult opens the FeedGuard Gmail and the Brevo account.
+1. The FeedGuard Gmail is made (2 January 2027). An adult opens the Brevo account with it.
 2. Netlify → Environment variables (Functions scope): `BREVO_API_KEY`, `BREVO_SENDER_EMAIL`, `FEEDGUARD_SUPPORT_EMAIL` (**this address is the main owner of the admin portal**). Redeploy.
 3. Brevo → Security → Authorised IPs: off.
 4. `/admin/` → Email → Check + send test. Then Admins → add the project partner.
