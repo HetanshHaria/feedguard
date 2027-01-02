@@ -389,7 +389,7 @@ body.has-fx .hero{background:linear-gradient(180deg,color-mix(in srgb,var(--hero
 .st0{color:var(--s0)}.st1{color:var(--s1)}.st2{color:var(--s2t)}.st3{color:var(--s3)}.stn{color:var(--muted)}
 
 /* ======== BEGIN website, dairy app, log page, admin (html.fgw only) ========
-   Colours, type and controls come from the shared /assets/khetlabs.css (loaded last). */
+   Colours, type and controls come from /assets/fg-theme.css (loaded last). */
 html.fgw{scroll-padding-top:80px}
 .fgw body{font-size:17px}
 .fgw .small{font-size:16px} .fgw .tiny{font-size:14px}

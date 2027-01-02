@@ -1,5 +1,5 @@
 /* FeedGuard website layout (hero, sections, cards). Colours, type, controls and motion rules come from
-   the shared KhetLabs theme, /assets/khetlabs.css, which loads last. Loaded after fg.css on the public pages only. */
+   the FeedGuard theme, /assets/fg-theme.css, which loads last. Loaded after fg.css on the public pages only. */
 
 /* type */
 .fgw h1,.fgw h2,.fgw h3{font-family:var(--font)}

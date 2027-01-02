@@ -19,7 +19,7 @@ const config: ExpoConfig = {
   scheme: "feedguard",
   orientation: "portrait",
   icon: "./assets/icon.png",
-  userInterfaceStyle: "automatic",
+  userInterfaceStyle: "light",
   backgroundColor: "#f7f8f4",
   splash: { image: "./assets/splash.png", resizeMode: "contain", backgroundColor: "#f7f8f4" },
   runtimeVersion: { policy: "appVersion" },
