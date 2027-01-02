@@ -10,7 +10,7 @@ import { riskNew, riskStep, baselineAt, RISK_DEFAULT, F } from "./risk.mjs";
 import { LANGS, words } from "./strings.mjs";
 import { makePdf } from "./pdf.mjs";
 
-const VERSION = "1.0.0", SITE = "https://feedguard-khetlabs.netlify.app";
+const VERSION = "1.1.0", SITE = "https://feedguard-khetlabs.netlify.app";
 const CODE_TTL = 10 * 60 * 1000;           // sign-in codes last 10 minutes
 const SESSION_TTL = 60 * 24 * 3600 * 1000; // app sessions last 60 days
 const ADMIN_TTL = 12 * 3600 * 1000;        // admin sessions last 12 hours
@@ -231,7 +231,7 @@ async function authVerify(body, req, forAdmin) {
       await sendMail({ to: email, subject: "Welcome to FeedGuard",
         html: mailShell("Welcome to FeedGuard", `<p>Your account is ready.</p>
 <p><b>Next steps</b></p><ol>
-<li>Use the FeedGuard app (<a href="https://feedguard-khetlabs.netlify.app/download/">download</a>) and enter the activation code printed inside your kit box (Account → Activate kit).</li>
+<li>Use the FeedGuard app (<a href="https://feedguard-khetlabs.netlify.app/download/">download</a>) and enter the activation code printed inside your kit box (Settings → Enter kit code).</li>
 <li>Hold the button on each probe for 2 seconds and pair it from the app.</li>
 <li>Push the probe into a feed sack, and add that sack in the app. It learns the sack for 24 hours, then the light turns green.</li></ol>
 <p>Questions? Reply to this email or use <a href="https://feedguard-khetlabs.netlify.app/support/">Support</a>.</p>`),
@@ -757,6 +757,9 @@ ${mailQuote(esc(message))}`) }); acked = true; } catch {}
     const hits = ((await get(rk)) || []).filter(x => now() - x < 3600 * 1000);
     if (hits.length >= 10) return json(429, { error: "too many claims" });
     await set(rk, [...hits, now()]);
+    if (await limited("claimip", ip, 30, 3600e3)) return json(429, { error: "too many claims" });
+    const held = await get("claim/" + code);      // a code another probe is still showing is not handed over
+    if (held && held.id !== id && now() - held.t < 20 * 60 * 1000) return json(409, { error: "code in use", retry: true });
     await set("claim/" + code, { id, token_hash: await sha256(tok), fw: clean(body.fw, 20), hw: clean(body.hw, 20), t: now() });
     return json(200, { ok: true });
   }

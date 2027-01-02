@@ -1,6 +1,6 @@
 /* Offline shell. Network first, so an update reaches people on their next load; the saved copy is
    used only without a connection. API answers are never kept here (app.js keeps the last ones per account). */
-const CACHE = "fg-app-v4";
+const CACHE = "fg-app-v5";
 const SHELL = ["/app/", "/assets/gate.js", "/app/app.js", "/app/app.css", "/app/ble.js", "/app/chart.js", "/app/art.js", "/app/manifest.webmanifest",
   "/app/sim/", "/app/sim/sim.js", "/app/sim/risk.js",
   "/assets/fg.css", "/assets/fg-theme.css", "/assets/theme.js", "/assets/i18n.js", "/assets/icons.js", "/assets/story.js", "/assets/logo-wide.png", "/favicon.png",

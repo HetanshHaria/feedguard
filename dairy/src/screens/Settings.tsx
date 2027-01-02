@@ -3,11 +3,11 @@ import { Alert } from "react-native";
 import { Account, api, errKey, signOut, useLive } from "../api";
 import { Key, useT } from "../i18n";
 import { Card, Input, Page, T, Warn } from "../parts";
-import { VERSION } from "../theme";
+import { nextThemeMode, setThemeMode, useThemeMode, VERSION } from "../theme";
 import { Btn, LangPicker } from "../ui";
 
 export default function Settings({ onHelp, onVideo }: { onHelp: () => void; onVideo: () => void }) {
-  const { t, lang } = useT();
+  const { t, lang } = useT(), mode = useThemeMode();
   const live = useLive<{ account: Account }>("/me"), me = live.data?.account;
   const [name, setName] = useState<string | null>(null), [org, setOrg] = useState<string | null>(null), [busy, setBusy] = useState(false), [msg, setMsg] = useState<Key | null>(null);
   useEffect(() => { api("/me", { settings: { lang } }).catch(() => {}); }, [lang]);
@@ -20,6 +20,8 @@ export default function Settings({ onHelp, onVideo }: { onHelp: () => void; onVi
   return (
     <Page title={t("settings")} live={live.error ? live : undefined}>
       <Card><T b style={{ marginBottom: 10 }}>{t("language")}</T><LangPicker /></Card>
+      <Card><T b style={{ marginBottom: 10 }}>{t("screenColours")}</T>
+        <Btn ghost icon={mode === "dark" ? "moon" : mode === "light" ? "sun" : "contrast"} title={t(mode === "dark" ? "themeDark" : mode === "light" ? "themeLight" : "themeAuto")} onPress={() => setThemeMode(nextThemeMode(mode))} /></Card>
       {me && <Card>
         <T muted>{me.email}</T>
         <Input label={t("yourName")} value={name ?? me.name} onChangeText={setName} maxLength={60} />

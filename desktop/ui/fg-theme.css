@@ -1,12 +1,12 @@
 /* FeedGuard theme v1.0 — one green and white look for every FeedGuard screen:
    the website, the web apps, the admin portal and the desktop app (the phone apps use src/brand.ts,
    the emails use mailShell() in netlify/functions-src/core.mjs, with the same colours).
-   Loaded last on every page, after the product stylesheet. Light is the default; dark only if chosen.
+   Loaded last on every page, after the product stylesheet. Light and dark: follows the device unless the theme button picks one.
 
    The look: white surfaces, FeedGuard green (#166534) for everything that is branded or active —
    buttons, links, the selected tab or menu item, focus rings, charts, badges — and green-tinted greys for
    text and lines. No navy, black or other colour panels. Status colours (green fine, amber use first/warning,
-   red problem, blue learning) are only small markers with an icon and a word. 15 px text, 8 px corners, no decorative motion. */
+   red problem, blue learning) are only small markers with an icon and a word. 15 px text, 8 px corners; the website moves gently, the apps stay still. */
 
 :root{
   color-scheme:light;
@@ -20,6 +20,7 @@
   --s0:#1d4ed8; --s1:#15803d; --s2:#d97706; --s2t:#b45309; --s3:#b91c1c; --s0s:#eff6ff; --s1s:#f0fdf4; --s2s:#fffbeb; --s3s:#fef2f2;
   --nav-bg:rgba(255,255,255,.95); --hero-top:#ffffff; --map-bg:#f6faf7; --btn-dark:#14532d; --btn-dark-h:#166534;
   --gold:var(--acc); --brand-amber:var(--acc);
+  --glow-a:rgba(22,163,74,.16); --glow-b:rgba(74,222,128,.14); --glow-c:rgba(217,119,6,.08); --dots:rgba(22,101,52,.14); --vio:#0f766e;
   --berry:var(--acc); --berry-d:var(--acc-h); --berry-50:var(--acc-s); --berry-100:var(--acc-b); --leaf:var(--ok); --ink-fix:var(--on-acc);
   --r:8px; --r-sm:6px; --r-xs:4px; --r-lg:12px;
   --sh:0 1px 2px rgba(0,0,0,.05); --sh-md:0 2px 8px rgba(0,0,0,.06); --sh-lg:0 12px 32px rgba(0,0,0,.14);
@@ -37,6 +38,7 @@
   --s0:#60a5fa; --s1:#4ade80; --s2:#fbbf24; --s2t:#fbbf24; --s3:#f87171; --s0s:#0f1d33; --s1s:#0f2a1a; --s2s:#2a1f0b; --s3s:#2a1214;
   --nav-bg:#0b1610f0; --hero-top:#102019; --map-bg:#13231a; --btn-dark:#4ade80; --btn-dark-h:#86efac;
   --sh:0 1px 2px rgba(0,0,0,.3); --sh-md:0 2px 8px rgba(0,0,0,.3); --sh-lg:0 12px 32px rgba(0,0,0,.5);
+  --glow-a:rgba(74,222,128,.14); --glow-b:rgba(34,197,94,.10); --glow-c:rgba(251,191,36,.06); --dots:rgba(134,239,172,.12); --vio:#5eead4;
 }
 
 /* base type has no weight (:where), so a product's own screen sizes (app headings, etc.) still apply */
@@ -54,7 +56,6 @@ html:root ::selection{background:var(--acc-b)}
 html:root .btn{min-height:38px;height:auto;padding:8px 15px;border-radius:var(--r);border:1px solid var(--acc);background:var(--acc);color:var(--on-acc)!important;
   font:550 14px/1.25 var(--font);letter-spacing:0;gap:7px;box-shadow:var(--sh);white-space:normal;text-align:center;text-decoration:none!important}
 html:root .btn:hover{background:var(--acc-h);border-color:var(--acc-h)}
-html:root .btn:after{display:none!important}
 html:root .btn.ghost,html:root .btn.white{background:var(--surface);border-color:var(--line-3);color:var(--ink)!important}
 html:root .btn.ghost:hover,html:root .btn.white:hover{background:var(--line-2);border-color:var(--line-3)}
 html:root .btn.leaf,html:root .btn.ink{background:var(--btn-dark);border-color:var(--btn-dark);color:var(--bg)!important}
@@ -87,13 +88,9 @@ html:root .kpi{font-size:24px;font-weight:600}
 html:root .st{font-size:14px;font-weight:600;gap:6px} html:root .st svg{width:18px;height:18px}
 html:root .st2{color:var(--s2t)}
 
-/* ---------- calm motion: nothing floats, glows, pulses or scrolls by itself ---------- */
-html:root :is(.bg-fx,.fg-glow){display:none!important}
-html:root :is(.float,.float-slow,.berry-spin,.hm-halo,.hm-ring){animation:none!important}
-html:root .pill.live:before{animation:none}
-html:root .ticker .track{animation:none;flex-wrap:wrap;width:auto;justify-content:center;row-gap:8px;margin:0 auto;max-width:1160px}
+/* ---------- motion (website): drifting light, floating demo, moving ticker, scroll reveals ---------- */
+/* The app screens stay still; the public pages move, as on the BerryTwin site. See /assets/motion.js. */
 @media(prefers-reduced-motion:reduce){html *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
-
 
 /* ---------- brand surfaces: nothing dark or off-brand ---------- */
 html:root .btn.leaf,html:root .btn.ink{background:var(--acc-h);border-color:var(--acc-h);color:var(--on-acc)!important}

@@ -3,7 +3,7 @@ import { icon } from "/assets/icons.js";
 const $ = s => document.querySelector(s);
 $("#top").innerHTML = `<div class="wrap"><a class="brand" href="/"><img class="wide" src="/assets/logo-wide.png" alt="FeedGuard" width="159" height="44"></a>
   <nav id="menu"><a href="/#how">How it works</a><a href="/#coops">For co-operatives</a><a href="/#price">Price</a><a href="/download/">Get the app</a><a href="/support/">Help</a><a class="btn" href="/app/sim/">Try the simulator</a></nav>
-  <button data-lang-picker type="button"></button><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">${icon("menu", 26)}</button></div>`;
+  <button class="theme-btn" data-theme-toggle type="button"></button><button data-lang-picker type="button"></button><button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">${icon("menu", 26)}</button></div>`;
 const mb = $(".menu-btn"); mb.onclick = () => mb.setAttribute("aria-expanded", $("#menu").classList.toggle("open"));
 $("#menu").onclick = () => $("#menu").classList.remove("open");
 $("#foot").innerHTML = `<div class="wrap"><ul><li><a href="/app/sim/">Simulator</a></li><li><a href="/download/">Download the apps</a></li><li><a href="/iphone/">iPhone app</a></li><li><a href="/support/">Help</a></li><li><a href="/legal/privacy.html">Privacy</a></li><li><a href="/legal/terms.html">Terms</a></li></ul>

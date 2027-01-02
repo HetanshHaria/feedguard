@@ -13,7 +13,7 @@ import { handle as ble } from "./ble";
 import { I18nProvider, isLang, Lang, useT } from "./i18n";
 import { Icon } from "./Icon";
 import { signedIn, signedOut } from "./push";
-import { BASE, useC, VERSION } from "./theme";
+import { BASE, setThemeMode, useC, useScheme, useThemeMode, VERSION } from "./theme";
 import { Btn, LangPicker } from "./ui";
 import UpdateGate from "./Update";
 import Video from "./Video";
@@ -26,15 +26,20 @@ const STEPS: Step[] = [
 ];
 const ours = (url: string) => url === BASE || url.startsWith(BASE + "/");
 
-/* Runs before the page's own scripts: tells it that it is inside the app, and keeps the language ("fg-lang") the same on both sides. */
-const inject = (lang: Lang) => `(function(){
-  window.__fgNativeInfo = ${JSON.stringify({ platform: Platform.OS, version: VERSION, apiBase: "" })};
+/* Runs before the page's own scripts: tells it that it is inside the app and whether the phone is in dark mode,
+   and keeps the language ("fg-lang") and the screen colours ("fg-theme") the same on both sides. */
+const inject = (lang: Lang, scheme: string, mode: string) => `(function(){
+  window.__fgNativeInfo = ${JSON.stringify({ platform: Platform.OS, version: VERSION, apiBase: "", scheme })};
+  try { if (!localStorage.getItem("fg-theme")) localStorage.setItem("fg-theme", ${JSON.stringify(mode)}); } catch (e) {}
+  window.addEventListener("fg-theme", function (e) { try { window.ReactNativeWebView.postMessage(JSON.stringify({ type: "theme", mode: e.detail.mode })); } catch (x) {} });
   try { localStorage.setItem("fg-lang", ${JSON.stringify(lang)});
     var set = Storage.prototype.setItem;
     Storage.prototype.setItem = function (k, v) { set.apply(this, arguments);
       if (k === "fg-lang" && this === window.localStorage) window.ReactNativeWebView.postMessage(JSON.stringify({ type: "lang", lang: String(v) })); };
   } catch (e) {}
 })(); true;`;
+
+function Bar() { return <StatusBar style={useScheme() === "dark" ? "light" : "dark"} />; }
 
 async function saveFile(name: unknown, base64: string, mime: unknown) {
   const file = FileSystem.cacheDirectory + (String(name || "").replace(/[^\w.-]+/g, "-").replace(/^[.-]+/, "").slice(-80) || "feedguard-file");
@@ -43,7 +48,7 @@ async function saveFile(name: unknown, base64: string, mime: unknown) {
 }
 
 function Main() {
-  const C = useC(), { t, dir, lang, setLang } = useT();
+  const C = useC(), scheme = useScheme(), mode = useThemeMode(), { t, dir, lang, setLang } = useT();
   const web = useRef<WebView>(null), loaded = useRef(false), webLang = useRef<Lang>(lang), sack = useRef<string | null>(null);
   const [seen, setSeen] = useState<boolean | null>(null);
   const [guide, setGuide] = useState(false);
@@ -63,6 +68,9 @@ function Main() {
     webLang.current = lang;
     if (loaded.current) js(`localStorage.setItem("fg-lang", ${JSON.stringify(lang)}); location.reload()`);
   }, [lang, js]);
+
+  /* The phone switched between light and dark: tell the page, which follows it when its colours are on auto. */
+  useEffect(() => { if (loaded.current) js(`window.fgTheme && window.fgTheme.setSystem(${JSON.stringify(scheme)})`); }, [scheme, js]);
 
   /* A tapped alert opens its sack, also when the tap started the app. */
   const openSack = useCallback(() => {
@@ -100,6 +108,7 @@ function Main() {
       case "session": if (typeof m.session === "string" && m.session) signedIn(m.session, t("channel")); else signedOut(); break;
       case "signout": await signedOut(); push({ event: "signedout" }); break;      // the phone is off the alert list: the page may now end the session
       case "download": try { await saveFile(m.name, String(m.base64), m.mime); } catch { Alert.alert("FeedGuard", t("fileErr")); } break;
+      case "theme": setThemeMode(m.mode); break;
       case "lang": if (isLang(m.lang) && m.lang !== lang) { webLang.current = m.lang; setLang(m.lang); } break;
       case "walkthrough": setGuide(true); break;
       case "video": setVideo(true); break;
@@ -129,7 +138,7 @@ function Main() {
   );
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: C.bg }}>
-      <WebView ref={web} source={{ uri: BASE + "/app/" }} injectedJavaScriptBeforeContentLoaded={inject(lang)} style={{ flex: 1, backgroundColor: C.bg }}
+      <WebView ref={web} source={{ uri: BASE + "/app/" }} injectedJavaScriptBeforeContentLoaded={inject(lang, scheme, mode)} style={{ flex: 1, backgroundColor: C.bg }}
         domStorageEnabled forceDarkOn={false} setSupportMultipleWindows={false} allowsBackForwardNavigationGestures textZoom={100}
         startInLoadingState renderLoading={() => spinner} applicationNameForUserAgent={`FeedGuard/${VERSION}`}
         onMessage={onMessage} onShouldStartLoadWithRequest={allow} onNavigationStateChange={n => setCanBack(n.canGoBack)}
@@ -145,5 +154,5 @@ function Main() {
 }
 
 export default function App() {
-  return <SafeAreaProvider><StatusBar style="auto" /><I18nProvider><UpdateGate app=""><Main /></UpdateGate></I18nProvider></SafeAreaProvider>;
+  return <SafeAreaProvider><Bar /><I18nProvider><UpdateGate app=""><Main /></UpdateGate></I18nProvider></SafeAreaProvider>;
 }
